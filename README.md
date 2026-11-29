@@ -27,6 +27,7 @@ ProjetoViaSegura/
 │   ├── Config/        # Configurações (banco de dados, constantes)
 │   ├── Controllers/   # Controllers (ex.: UserController.php)
 │   ├── Models/        # Models (ex.: User.php)
+│   ├── Validators/    # Validação de formulários (ex.: UserValidator.php)
 │   └── Views/         # Views, uma pasta por recurso (ex.: users/index.php)
 │       └── layouts/   # Layout base (cabeçalho, menu e rodapé)
 ├── database/          # Script SQL de criação do banco
@@ -49,9 +50,9 @@ ProjetoViaSegura/
 
 ## Como executar
 
-1. Crie o banco rodando o script da pasta `database/` com o usuário root do MySQL:
+1. Crie o banco rodando o script com o usuário root do MySQL:
    `mysql -u root -p < database/via_segura_db.sql`
-2. Configure o acesso ao banco em `app/Config/`.
-3. Aponte o Apache para a pasta `public/` e acesse o sistema pelo navegador.
-
-> As instruções serão completadas conforme o desenvolvimento avançar.
+2. Copie `app/Config/config.example.php` para `app/Config/config.php` e coloque a senha do
+   seu usuário do banco. O `config.php` não vai para o Git.
+3. Inicie o servidor na pasta do projeto e acesse `http://localhost:8000`:
+   `php -S localhost:8000 -t public`
