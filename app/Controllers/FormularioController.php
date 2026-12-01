@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Models\Formulario;
+use App\Models\FormularioCampo;
 use App\Validators\FormularioValidator;
 
 class FormularioController extends Controller
@@ -51,5 +52,75 @@ class FormularioController extends Controller
     private function montador(string $view, string $titulo, array $dados): void
     {
         $this->render($view, $dados + ['title' => $titulo, 'travado' => false]);
+    }
+
+    public function edit(int $id): void
+    {
+        $this->requireInstrutor();
+        $formulario = $this->buscar($id);
+
+        $this->montador('formularios/edit', 'Editar formulário', [
+            'formulario' => $formulario,
+            'campos'     => FormularioCampo::doFormulario($id),
+            'travado'    => Formulario::temRespostas($id),
+            'old'        => $formulario,
+        ]);
+    }
+
+    public function update(int $id): void
+    {
+        $this->requireInstrutor();
+        $this->checkCsrf();
+        $formulario = $this->buscar($id);
+
+        $dados = FormularioValidator::normalizar($_POST);
+        $campos = FormularioValidator::normalizarCampos($_POST['campos'] ?? []);
+        $travado = Formulario::temRespostas($id);
+        $errors = (new FormularioValidator())->validate($dados, $travado ? null : $campos);
+
+        if ($errors) {
+            $this->montador('formularios/edit', 'Editar formulário', [
+                'formulario' => $formulario,
+                'campos'     => $travado ? FormularioCampo::doFormulario($id) : $campos,
+                'travado'    => $travado,
+                'errors'     => $errors,
+                'old'        => $dados,
+            ]);
+            return;
+        }
+
+        Formulario::salvar($dados, $campos, $id);
+
+        // Alguém pode ter respondido enquanto o admin editava os campos
+        if ($campos && Formulario::temRespostas($id)) {
+            $this->flash('warning', 'Formulário atualizado, mas os campos não mudaram porque ele já tem respostas.');
+        } else {
+            $this->flash('success', 'Formulário atualizado com sucesso.');
+        }
+        $this->redirect('formulario/index');
+    }
+
+    public function delete(int $id): void
+    {
+        $this->requireInstrutor();
+        $this->checkCsrf();
+        $this->buscar($id);
+
+        Formulario::delete($id);
+        $this->flash('success', 'Formulário excluído com sucesso.');
+        $this->redirect('formulario/index');
+    }
+
+    // Busca o formulário ou volta para a lista com aviso
+    private function buscar(int $id): array
+    {
+        $formulario = Formulario::find($id);
+
+        if ($formulario === null) {
+            $this->flash('danger', 'Formulário não encontrado.');
+            $this->redirect('formulario/index');
+        }
+
+        return $formulario;
     }
 }
