@@ -1,21 +1,5 @@
 <?php
 $usuario = usuario_logado();
-
-// Cards de atalho conforme o perfil: [rota, ícone, título, descrição]
-$cards = [
-    ['conteudo/index', 'journal-text', 'Conteúdos', 'Videoaulas, dicas e artigos sobre o CTB.'],
-    ['simulado/novo', 'pencil-square', 'Simulado', 'Teste seus conhecimentos em 10 questões.'],
-    ['simulado/historico', 'clock-history', 'Meu histórico', 'Veja suas notas anteriores.'],
-];
-if (is_instrutor()) {
-    $cards = array_merge([
-        ['painel/index', 'speedometer2', 'Painel', 'Visão geral do sistema.'],
-        ['usuario/index', 'people', 'Usuários', 'Cadastre e gerencie usuários.'],
-        ['tema/index', 'tags', 'Temas', 'Organize os temas de estudo.'],
-        ['questao/index', 'patch-question', 'Questões', 'Gerencie o banco de questões.'],
-        ['painel/desempenho', 'bar-chart', 'Desempenho', 'Acompanhe os resultados dos alunos.'],
-    ], $cards);
-}
 ?>
 
 <?php if ($usuario === null):
@@ -188,20 +172,188 @@ if (is_instrutor()) {
             <a href="<?= url('auth/register') ?>" class="btn btn-warning btn-lg fw-bold"><i class="bi bi-person-plus" aria-hidden="true"></i> Criar conta grátis</a>
         </div>
     </section>
-<?php else: ?>
-    <h1 class="h3 mb-4">Olá, <?= e($usuario['nome']) ?>!</h1>
+<?php else:
+    $dias = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+    $meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+    $hoje = $dias[(int) date('w')] . ', ' . date('j') . ' de ' . $meses[(int) date('n') - 1] . ' de ' . date('Y');
 
-    <div class="row g-3">
-        <?php foreach ($cards as [$rota, $icone, $titulo, $descricao]): ?>
-            <div class="col-sm-6 col-lg-4">
-                <a href="<?= url($rota) ?>" class="card card-atalho h-100 text-decoration-none">
-                    <div class="card-body">
-                        <i class="bi bi-<?= $icone ?> fs-2 text-success"></i>
-                        <h2 class="h5 mt-2"><?= e($titulo) ?></h2>
-                        <p class="mb-0 text-secondary"><?= e($descricao) ?></p>
-                    </div>
-                </a>
+    // Uma frase por dia
+    $frases = is_instrutor()
+        ? ['Ensinar o trânsito é cuidar de vidas.', 'Cada aula sua deixa a via mais segura.', 'Bons motoristas começam com bons instrutores.']
+        : ['Um pouco de estudo por dia leva você longe.', 'Quem conhece as regras dirige com tranquilidade.', 'Cada questão respondida é um passo até a CNH.', 'Errar no simulado é aprender para a prova.'];
+    $frase = $frases[(int) date('z') % count($frases)];
+
+    $formatar = fn ($nota): string => $nota === null ? '—' : number_format((float) $nota, 1, ',', '.');
+?>
+    <section class="hero-via hero-inicio rounded-4 overflow-hidden mb-4">
+        <div class="d-flex align-items-center gap-3 p-4">
+            <span class="avatar avatar-grande" aria-hidden="true"><?= e(iniciais($usuario['nome'])) ?></span>
+            <div class="cabecalho-texto">
+                <h1 class="h3 mb-1 text-break">Olá, <?= e($usuario['nome']) ?>!</h1>
+                <p class="mb-1"><?= e($frase) ?></p>
+                <p class="small mb-0"><i class="bi bi-calendar3" aria-hidden="true"></i> <?= e($hoje) ?></p>
             </div>
-        <?php endforeach; ?>
-    </div>
+        </div>
+        <div class="faixa-pista" aria-hidden="true"></div>
+    </section>
+
+    <?php if (is_instrutor()):
+        // Cards: [ícone, cor, título, valor]
+        $cards = [
+            ['mortarboard', '', 'Alunos', (int) $totais['alunos']],
+            ['journal-text', 'icone-azul', 'Conteúdos publicados', (int) $totais['publicados']],
+            ['patch-question', 'icone-roxo', 'Questões', (int) $totais['questoes']],
+            ['pencil-square', 'icone-laranja', 'Simulados feitos', (int) $totais['simulados']],
+            ['star', 'icone-perigo', 'Média geral', $formatar($totais['media'])],
+        ];
+
+        // Ações rápidas: [rota, ícone, texto]
+        $atalhos = [
+            ['conteudo/create?tipo=videoaula', icone_tipo('videoaula'), 'Nova videoaula'],
+            ['conteudo/create?tipo=artigo', icone_tipo('artigo'), 'Novo artigo'],
+            ['questao/create', 'patch-question', 'Nova questão'],
+            ['trilha/create', 'signpost-split', 'Nova trilha'],
+            ['aviso/create', 'megaphone', 'Novo aviso'],
+            ['formulario/create', 'ui-checks', 'Novo formulário'],
+        ];
+    else:
+        $cards = [
+            ['pencil-square', '', 'Simulados feitos', (int) $resumo['quantidade']],
+            ['star', 'icone-azul', 'Nota média', $formatar($resumo['media'])],
+            ['trophy', 'icone-laranja', 'Melhor nota', $formatar($resumo['melhor'])],
+            ['patch-check', 'icone-roxo', 'Aprovação', round((float) $resumo['aprovacao']) . '%'],
+        ];
+        $atalhos = [
+            ['conteudo/index', 'journal-text', 'Conteúdos'],
+            ['trilha/estudar', 'signpost-split', 'Trilhas'],
+            ['simulado/novo', 'pencil-square', 'Novo simulado'],
+            ['simulado/historico', 'clock-history', 'Meu histórico'],
+            ['formulario/disponiveis', 'ui-checks', 'Formulários'],
+        ];
+    endif; ?>
+
+    <?php if (!is_instrutor() && (int) $resumo['quantidade'] === 0): ?>
+        <div class="card-via sem-hover estado-vazio mb-4">
+            <i class="bi bi-car-front" aria-hidden="true"></i>
+            <h2 class="h5">Tudo pronto para dar a partida!</h2>
+            <p>Você ainda não fez nenhum simulado. São só 10 questões, com explicação no final.</p>
+            <a href="<?= url('simulado/novo') ?>" class="btn btn-success btn-lg"><i class="bi bi-play-fill" aria-hidden="true"></i> Fazer meu primeiro simulado</a>
+        </div>
+    <?php else: ?>
+        <section class="row g-3 mb-4" aria-label="Resumo">
+            <?php foreach ($cards as [$icone, $cor, $titulo, $valor]): ?>
+                <div class="col-6 col-lg">
+                    <div class="card-via sem-hover h-100 p-3">
+                        <span class="icone-redondo <?= $cor ?>"><i class="bi bi-<?= $icone ?>" aria-hidden="true"></i></span>
+                        <p class="numero-destaque mb-0"><?= e((string) $valor) ?></p>
+                        <p class="text-secondary mb-0"><?= e($titulo) ?></p>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </section>
+    <?php endif; ?>
+
+    <?php if (!is_instrutor() && ($trilha !== null || $ultimo !== null)): ?>
+        <div class="row g-3 mb-4">
+            <?php if ($trilha !== null):
+                $porcentagem = intdiv((int) $trilha['concluidas'] * 100, (int) $trilha['total_aulas']);
+            ?>
+                <section class="col-lg revelar">
+                    <div class="card-via sem-hover h-100 p-4 d-flex flex-column">
+                        <h2 class="h5"><i class="bi bi-signpost-split texto-destaque" aria-hidden="true"></i> Continuar estudando</h2>
+                        <p class="fw-bold text-break mb-1"><?= e($trilha['titulo']) ?></p>
+                        <div class="progress mb-1" role="progressbar" aria-label="Progresso da trilha" aria-valuenow="<?= $porcentagem ?>" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar bg-success" style="width: <?= $porcentagem ?>%"></div>
+                        </div>
+                        <p class="small text-secondary"><?= (int) $trilha['concluidas'] ?> de <?= (int) $trilha['total_aulas'] ?> <?= (int) $trilha['total_aulas'] === 1 ? 'aula concluída' : 'aulas concluídas' ?> (<?= $porcentagem ?>%)</p>
+                        <div class="mt-auto"><a href="<?= url('trilha/ver/' . $trilha['id']) ?>" class="btn btn-success"><i class="bi bi-play-fill" aria-hidden="true"></i> <?= $porcentagem === 100 ? 'Rever trilha' : 'Continuar' ?></a></div>
+                    </div>
+                </section>
+            <?php endif; ?>
+            <?php if ($ultimo !== null): ?>
+                <section class="col-lg revelar">
+                    <div class="card-via sem-hover h-100 p-4 d-flex flex-column">
+                        <h2 class="h5"><i class="bi bi-clipboard-check texto-destaque" aria-hidden="true"></i> Último resultado</h2>
+                        <p class="mb-1 d-flex flex-wrap align-items-center gap-2">
+                            <span class="numero-destaque"><?= $formatar($ultimo['nota']) ?></span>
+                            <span class="badge text-bg-<?= $ultimo['aprovado'] ? 'success' : 'danger' ?>"><i class="bi bi-<?= $ultimo['aprovado'] ? 'check-circle' : 'x-circle' ?>" aria-hidden="true"></i> <?= $ultimo['aprovado'] ? 'Aprovado' : 'Reprovado' ?></span>
+                        </p>
+                        <p class="small text-secondary text-break"><i class="bi bi-<?= icone_tema($ultimo['tema'] ?? '') ?>" aria-hidden="true"></i> <?= e($ultimo['tema'] ?? 'Todos os temas') ?> · <?= formatar_data($ultimo['feito_em'], true) ?></p>
+                        <div class="mt-auto"><a href="<?= url('simulado/resultado/' . $ultimo['id']) ?>" class="btn btn-outline-success"><i class="bi bi-eye" aria-hidden="true"></i> Ver correção</a></div>
+                    </div>
+                </section>
+            <?php endif; ?>
+        </div>
+    <?php endif; ?>
+
+    <section class="mb-4">
+        <h2 class="h5 mb-3"><?= is_instrutor() ? 'Ações rápidas' : 'Para onde vamos?' ?></h2>
+        <div class="row g-3">
+            <?php foreach ($atalhos as [$rota, $icone, $titulo]): ?>
+                <div class="col-6 col-md-4 col-xl">
+                    <a href="<?= url($rota) ?>" class="card-via d-flex flex-column align-items-center h-100 p-3 text-center text-reset text-decoration-none">
+                        <span class="icone-redondo icone-grande"><i class="bi bi-<?= $icone ?>" aria-hidden="true"></i></span>
+                        <span class="fw-bold mt-2"><?= e($titulo) ?></span>
+                    </a>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </section>
+
+    <?php if (is_instrutor()): ?>
+        <a href="<?= url('admin/index') ?>" class="card-via destaque-admin d-flex align-items-center gap-3 p-4 mb-4 text-reset text-decoration-none">
+            <span class="icone-redondo"><i class="bi bi-gear" aria-hidden="true"></i></span>
+            <span class="flex-grow-1">
+                <span class="d-block h5 mb-1">Administração</span>
+                <span class="text-secondary">Todas as ferramentas para cuidar do site em um só lugar.</span>
+            </span>
+            <i class="bi bi-arrow-right fs-4" aria-hidden="true"></i>
+        </a>
+
+        <section>
+            <h2 class="h5 mb-3">Últimos simulados</h2>
+            <div class="card-via sem-hover tabela-via">
+                <?php if (!$ultimos): ?>
+                    <div class="estado-vazio">
+                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                        <p class="mb-0">Nenhum simulado feito ainda.</p>
+                    </div>
+                <?php else: ?>
+                    <table class="table align-middle">
+                        <thead><tr><th>Aluno</th><th class="d-none d-md-table-cell">Tema</th><th class="d-none d-md-table-cell">Data</th><th class="text-end">Nota</th></tr></thead>
+                        <tbody>
+                            <?php foreach ($ultimos as $s): ?>
+                                <tr>
+                                    <td class="text-break">
+                                        <?= e($s['aluno']) ?>
+                                        <span class="d-block d-md-none small text-secondary"><?= e($s['tema'] ?? 'Todos os temas') ?> · <?= formatar_data($s['feito_em']) ?></span>
+                                    </td>
+                                    <td class="d-none d-md-table-cell"><span class="badge badge-tema"><i class="bi bi-<?= icone_tema($s['tema'] ?? '') ?>" aria-hidden="true"></i> <?= e($s['tema'] ?? 'Todos os temas') ?></span></td>
+                                    <td class="text-nowrap d-none d-md-table-cell"><?= formatar_data($s['feito_em'], true) ?></td>
+                                    <td class="text-end"><span class="badge text-bg-<?= cor_nota((float) $s['nota']) ?>"><?= $formatar($s['nota']) ?></span></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                <?php endif; ?>
+            </div>
+        </section>
+    <?php elseif ($temas): ?>
+        <section>
+            <h2 class="h5 mb-3">Estude por tema</h2>
+            <div class="row g-3">
+                <?php foreach ($temas as $t): ?>
+                    <div class="col-sm-6 col-lg-3 revelar">
+                        <a href="<?= url('conteudo/index?tema=' . $t['id']) ?>" class="card-via d-flex align-items-center gap-3 h-100 p-3 text-reset text-decoration-none">
+                            <span class="icone-redondo"><i class="bi bi-<?= icone_tema($t['nome']) ?>" aria-hidden="true"></i></span>
+                            <span class="cabecalho-texto">
+                                <span class="d-block fw-bold text-break"><?= e($t['nome']) ?></span>
+                                <span class="small text-secondary"><?= (int) $t['total'] ?> <?= (int) $t['total'] === 1 ? 'conteúdo' : 'conteúdos' ?></span>
+                            </span>
+                        </a>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </section>
+    <?php endif; ?>
 <?php endif; ?>

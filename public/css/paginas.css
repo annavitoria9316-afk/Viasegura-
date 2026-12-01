@@ -89,3 +89,9 @@
     box-shadow: var(--via-sombra);
     border-radius: 1rem;
 }
+
+/* ----- Tela inicial do aluno e do instrutor ----- */
+
+.destaque-admin {
+    border-left: 6px solid var(--via-amarelo);
+}

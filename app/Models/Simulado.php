@@ -79,4 +79,29 @@ class Simulado
 
         return $stmt->rowCount() > 0;
     }
+
+    // Números da tela inicial do aluno (sem simulados, as notas vêm NULL)
+    public static function resumoDoUsuario(int $usuarioId): array
+    {
+        $stmt = Database::connect()->prepare(
+            'SELECT COUNT(*) AS quantidade, AVG(nota) AS media, MAX(nota) AS melhor,
+                    AVG(acertos * 10 >= total_questoes * 7) * 100 AS aprovacao
+             FROM simulados WHERE usuario_id = ?'
+        );
+        $stmt->execute([$usuarioId]);
+
+        return $stmt->fetch();
+    }
+
+    // O simulado mais recente do usuário, ou null se ele ainda não fez nenhum
+    public static function ultimoDoUsuario(int $usuarioId): ?array
+    {
+        $stmt = Database::connect()->prepare(
+            'SELECT s.*, t.nome AS tema FROM simulados s LEFT JOIN temas t ON t.id = s.tema_id
+             WHERE s.usuario_id = ? ORDER BY s.feito_em DESC, s.id DESC LIMIT 1'
+        );
+        $stmt->execute([$usuarioId]);
+
+        return $stmt->fetch() ?: null;
+    }
 }
