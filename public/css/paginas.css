@@ -211,3 +211,196 @@
     background-color: var(--cor-principal);
     color: #fff;
 }
+
+/* ----- Resultado e histórico do simulado ----- */
+
+.resultado-bom { --cor-resultado: #198754; }
+.resultado-ruim { --cor-resultado: #c82333; }
+
+[data-bs-theme="dark"] .resultado-bom { --cor-resultado: #4cc38a; }
+[data-bs-theme="dark"] .resultado-ruim { --cor-resultado: #ff8b96; }
+
+/* Registrada como porcentagem para poder ser animada */
+@property --progresso {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 0%;
+}
+
+.circulo-nota {
+    display: grid;
+    place-items: center;
+    width: 12rem;
+    height: 12rem;
+    border-radius: 50%;
+    background: conic-gradient(var(--cor-resultado) var(--progresso), var(--bs-secondary-bg) 0);
+    animation: encher 1.2s ease-out;
+}
+
+@keyframes encher {
+    from { --progresso: 0%; }
+}
+
+.circulo-miolo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 9.75rem;
+    height: 9.75rem;
+    border-radius: 50%;
+    background-color: var(--bs-body-bg);
+    color: var(--cor-resultado);
+    font-size: 2rem;
+}
+
+.nota-grande {
+    font-size: 2.9rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.questao-corrigida {
+    border-left: 6px solid var(--cor-resultado);
+}
+
+.texto-resultado {
+    color: var(--cor-resultado);
+}
+
+.alternativa.parada {
+    cursor: default;
+}
+
+.alternativa.parada:hover {
+    border-color: var(--bs-border-color);
+}
+
+.alternativa.certa,
+.alternativa.certa:hover {
+    border-color: #198754;
+    background-color: rgba(25, 135, 84, 0.12);
+}
+
+.alternativa.errada,
+.alternativa.errada:hover {
+    border-color: #dc3545;
+    background-color: rgba(220, 53, 69, 0.12);
+}
+
+.alternativa.certa .letra-alternativa {
+    background-color: #198754;
+    color: #fff;
+}
+
+.alternativa.errada .letra-alternativa {
+    background-color: #c82333;
+    color: #fff;
+}
+
+.explicacao {
+    padding: 0.75rem 1rem;
+    border-radius: 1rem;
+    background-color: var(--bs-tertiary-bg);
+}
+
+.explicacao summary {
+    cursor: pointer;
+}
+
+.grafico-notas {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.grafico-notas > li {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 5rem;
+}
+
+.coluna-nota {
+    display: block;
+    border-radius: 0.5rem;
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* O espaço de cima é para o número da barra de nota 10. A linha tracejada marca a nota 7 */
+.area-barra {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+    height: 10rem;
+    margin-top: 1.5rem;
+    border-bottom: 2px solid var(--bs-border-color);
+}
+
+.area-barra::before {
+    content: "";
+    position: absolute;
+    right: -0.25rem;
+    bottom: 70%;
+    left: 0;
+    border-top: 2px dashed var(--bs-secondary-color);
+    opacity: 0.6;
+}
+
+.barra-nota {
+    position: relative;
+    width: 60%;
+    max-width: 2.5rem;
+    min-height: 3px;
+    border-radius: 0.35rem 0.35rem 0 0;
+    background-color: var(--cor-resultado);
+    transform-origin: bottom;
+    animation: subir 0.7s ease-out;
+}
+
+.coluna-nota:hover .barra-nota {
+    filter: brightness(1.15);
+}
+
+@keyframes subir {
+    from { transform: scaleY(0); }
+}
+
+.valor-nota {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    padding: 0 0.15rem;
+    background-color: var(--bs-body-bg);
+    font-size: 0.8rem;
+    font-weight: 800;
+    transform: translateX(-50%);
+}
+
+.data-nota {
+    color: var(--bs-secondary-color);
+    font-size: 0.7rem;
+}
+
+.legenda-cor {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 0.2rem;
+    background-color: var(--cor-resultado);
+}
+
+.legenda-linha {
+    display: inline-block;
+    width: 1.5rem;
+    border-top: 2px dashed var(--bs-secondary-color);
+    vertical-align: middle;
+}
+
+@media (max-width: 575.98px) {
+    .data-nota {
+        font-size: 0.6rem;
+        letter-spacing: -0.02em;
+    }
+}
