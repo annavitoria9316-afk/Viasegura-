@@ -140,4 +140,25 @@ class Conteudo
             )
             ->fetchAll();
     }
+
+    // Próximo conteúdo publicado do mesmo tema, na ordem da lista, ou null se for o último
+    public static function proximoDoTema(int $temaId, string $titulo, int $id): ?array
+    {
+        $stmt = Database::connect()->prepare(
+            "SELECT id, titulo, tipo FROM conteudos
+             WHERE tema_id = ? AND situacao = 'publicado' AND (titulo > ? OR (titulo = ? AND id > ?))
+             ORDER BY titulo, id LIMIT 1"
+        );
+        $stmt->execute([$temaId, $titulo, $titulo, $id]);
+
+        return $stmt->fetch() ?: null;
+    }
+
+    // Endereço da miniatura do vídeo no YouTube, ou null se o link não for válido
+    public static function youtubeMiniatura(?string $url): ?string
+    {
+        $embed = self::youtubeEmbed($url);
+
+        return $embed === null ? null : 'https://img.youtube.com/vi/' . basename($embed) . '/hqdefault.jpg';
+    }
 }

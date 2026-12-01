@@ -404,3 +404,156 @@
         letter-spacing: -0.02em;
     }
 }
+
+/* ----- Conteúdos ----- */
+
+.chip-via {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.9rem;
+    border: 2px solid var(--bs-border-color);
+    border-radius: 2rem;
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    transition: border-color 0.15s, transform 0.15s;
+}
+
+.chip-via .bi {
+    color: var(--via-destaque);
+}
+
+.chip-via:hover {
+    border-color: var(--via-destaque);
+    transform: translateY(-2px);
+}
+
+.chip-via.ativo,
+.chip-via.ativo .bi {
+    border-color: var(--cor-principal);
+    background-color: var(--cor-principal);
+    color: #fff;
+}
+
+.capa-conteudo {
+    --cor-capa: var(--via-destaque);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: color-mix(in srgb, var(--cor-capa), transparent 85%);
+    color: var(--cor-capa);
+    font-size: 4.5rem;
+}
+
+.capa-dica { --cor-capa: #b85c00; }
+.capa-artigo { --cor-capa: #0b5ed7; }
+
+[data-bs-theme="dark"] .capa-dica { --cor-capa: #ffb067; }
+[data-bs-theme="dark"] .capa-artigo { --cor-capa: #7fb2ff; }
+
+.capa-conteudo img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.botao-play {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    width: 3.75rem;
+    height: 3.75rem;
+    border-radius: 50%;
+    background-color: var(--via-amarelo);
+    color: var(--via-asfalto);
+    font-size: 2.25rem;
+    box-shadow: var(--via-sombra-hover);
+    transition: transform 0.18s ease;
+}
+
+.card-via:hover .botao-play {
+    transform: scale(1.12);
+}
+
+.barra-leitura {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 1030;
+    height: 5px;
+}
+
+.barra-leitura span {
+    display: block;
+    height: 100%;
+    background-color: var(--via-amarelo);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+/* ----- Trilhas: linha do tempo das aulas ----- */
+
+.linha-tempo > li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.linha-tempo > li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 1.2rem;
+    width: 4px;
+    height: 100%;
+    background-color: var(--bs-border-color);
+}
+
+.linha-tempo > li.concluida:not(:last-child)::before {
+    background-color: #198754;
+}
+
+.marco-aula {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    width: 2.65rem;
+    height: 2.65rem;
+    border: 3px solid var(--bs-secondary-color);
+    border-radius: 50%;
+    background-color: var(--bs-body-bg);
+    font-weight: 800;
+}
+
+.concluida > .marco-aula {
+    border-color: #198754;
+    background-color: #198754;
+    color: #fff;
+    font-size: 1.25rem;
+}
+
+.aula-texto {
+    flex: 1 1 12rem;
+    min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chip-via:hover,
+    .card-via:hover .botao-play {
+        transform: none;
+    }
+}

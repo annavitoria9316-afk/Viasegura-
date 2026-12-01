@@ -130,3 +130,31 @@
     });
     atualizar();
 })();
+
+// Miniatura que não carregou (sem internet, por exemplo): fica só o ícone do conteúdo
+document.querySelectorAll('.capa-conteudo img').forEach(function (imagem) {
+    imagem.addEventListener('error', function () {
+        imagem.parentElement.querySelector('.botao-play').remove();
+        imagem.remove();
+    });
+});
+
+// Barra de progresso de leitura da página do conteúdo
+(function () {
+    const barra = document.getElementById('barra-leitura');
+    const artigo = document.getElementById('artigo');
+    if (!barra || !artigo) {
+        return;
+    }
+
+    function atualizar() {
+        // Vai de 0 (topo da página) até 1 (fim do artigo visível na tela)
+        const fim = artigo.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+        const parte = fim > 0 ? Math.min(1, window.scrollY / fim) : 1;
+        barra.firstElementChild.style.transform = 'scaleX(' + parte + ')';
+    }
+
+    window.addEventListener('scroll', atualizar, { passive: true });
+    window.addEventListener('resize', atualizar);
+    atualizar();
+})();
