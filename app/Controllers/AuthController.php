@@ -52,4 +52,49 @@ class AuthController extends Controller
             $this->redirect('home/index');
         }
     }
+
+    public function login(): void
+    {
+        $this->soVisitante();
+        $this->render('auth/login', ['title' => 'Entrar']);
+    }
+
+    // Confere e-mail e senha e abre a sessão (RF005)
+    public function authenticate(): void
+    {
+        $this->soVisitante();
+        $this->checkCsrf();
+
+        $dados = UsuarioValidator::normalizar($_POST);
+        $usuario = Usuario::findByEmail($dados['email']);
+
+        if ($usuario === null || !password_verify($dados['senha'], $usuario['senha_hash'])) {
+            $this->render('auth/login', [
+                'title'  => 'Entrar',
+                'errors' => ['email' => 'E-mail ou senha inválidos.'],
+                'old'    => $dados,
+            ]);
+            return;
+        }
+
+        session_regenerate_id(true); // evita reaproveitar o id de sessão antigo
+        unset($_SESSION['csrf_token']);
+        $_SESSION['usuario'] = [
+            'id'     => (int) $usuario['id'],
+            'nome'   => $usuario['nome'],
+            'perfil' => $usuario['perfil'],
+        ];
+
+        $this->redirect('home/index');
+    }
+
+    public function logout(): void
+    {
+        $this->checkCsrf();
+
+        $_SESSION = [];
+        session_destroy();
+
+        $this->redirect('home/index');
+    }
 }
