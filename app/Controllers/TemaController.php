@@ -96,4 +96,21 @@ class TemaController extends Controller
 
         return $tema;
     }
+
+    // RN007: tema com conteúdos ou questões não pode ser excluído
+    public function delete(int $id): void
+    {
+        $this->requireInstrutor();
+        $this->checkCsrf();
+        $this->buscar($id);
+
+        if (Tema::temVinculos($id)) {
+            $this->flash('danger', 'Este tema tem conteúdos ou questões ligados a ele e não pode ser excluído.');
+        } else {
+            Tema::delete($id);
+            $this->flash('success', 'Tema excluído com sucesso.');
+        }
+
+        $this->redirect('tema/index');
+    }
 }

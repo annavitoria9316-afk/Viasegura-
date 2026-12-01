@@ -26,6 +26,7 @@
                     <td class="text-center"><?= (int) $t['total_questoes'] ?></td>
                     <td class="text-end text-nowrap">
                         <a href="<?= url('tema/edit/' . $t['id']) ?>" class="btn btn-sm btn-outline-success" title="Editar"><i class="bi bi-pencil"></i></a>
+                        <form method="post" action="<?= url('tema/delete/' . $t['id']) ?>" class="d-inline" onsubmit="return confirm('Confirma a exclusão?')"><?= csrf_field() ?><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
                     </td>
                 </tr>
             <?php endforeach; ?>
