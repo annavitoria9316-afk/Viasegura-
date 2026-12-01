@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+use App\Models\Usuario;
+
 // Classe base: todos os controllers do sistema herdam dela
 abstract class Controller
 {
@@ -48,10 +50,17 @@ abstract class Controller
 
     protected function requireLogin(): void
     {
-        if (usuario_logado() === null) {
+        // Relê o usuário do banco: pode ter sido excluído ou mudado de perfil
+        $usuario = usuario_logado() ? Usuario::find($this->usuarioId()) : null;
+
+        if ($usuario === null) {
+            unset($_SESSION['usuario']);
             $this->flash('warning', 'Entre na sua conta para acessar esta página.');
             $this->redirect('auth/login');
         }
+
+        $_SESSION['usuario']['nome'] = $usuario['nome'];
+        $_SESSION['usuario']['perfil'] = $usuario['perfil'];
     }
 
     protected function requireInstrutor(): void

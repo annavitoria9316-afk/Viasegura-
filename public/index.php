@@ -8,6 +8,7 @@ $raiz = dirname(__DIR__);
 
 require $raiz . '/app/Config/config.php';
 
+date_default_timezone_set('America/Bahia');
 session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax']);
 
 $caminho = rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/');
