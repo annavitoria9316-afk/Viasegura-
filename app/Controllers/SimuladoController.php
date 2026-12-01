@@ -131,4 +131,17 @@ class SimuladoController extends Controller
 
         $this->render('simulados/historico', ['title' => 'Meu histórico', 'simulados' => $simulados]);
     }
+
+    public function delete(int $id): void
+    {
+        $this->requireLogin();
+        $this->checkCsrf();
+
+        if (!Simulado::delete($id, $this->usuarioId())) {
+            $this->naoEncontrado(); // RN012
+        }
+
+        $this->flash('success', 'Simulado excluído com sucesso.');
+        $this->redirect('simulado/historico');
+    }
 }

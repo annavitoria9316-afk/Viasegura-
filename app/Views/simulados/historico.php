@@ -28,6 +28,7 @@
                     <td><span class="badge text-bg-<?= $s['aprovado'] ? 'success' : 'danger' ?>"><?= $s['aprovado'] ? 'Aprovado' : 'Reprovado' ?></span></td>
                     <td class="text-end text-nowrap">
                         <a href="<?= url('simulado/resultado/' . $s['id']) ?>" class="btn btn-sm btn-outline-success"><i class="bi bi-eye"></i> Ver</a>
+                        <form method="post" action="<?= url('simulado/delete/' . $s['id']) ?>" class="d-inline" onsubmit="return confirm('Confirma a exclusão?')"><?= csrf_field() ?><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i> Excluir</button></form>
                     </td>
                 </tr>
             <?php endforeach; ?>

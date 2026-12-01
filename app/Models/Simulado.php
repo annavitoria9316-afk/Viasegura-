@@ -70,4 +70,13 @@ class Simulado
 
         return $stmt->fetchAll();
     }
+
+    // RN012: só exclui se for do usuário (as respostas somem junto, por CASCADE)
+    public static function delete(int $id, int $usuarioId): bool
+    {
+        $stmt = Database::connect()->prepare('DELETE FROM simulados WHERE id = ? AND usuario_id = ?');
+        $stmt->execute([$id, $usuarioId]);
+
+        return $stmt->rowCount() > 0;
+    }
 }
