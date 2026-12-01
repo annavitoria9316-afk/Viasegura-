@@ -188,3 +188,46 @@ if (viaTemBootstrap) {
         observador.observe(elemento);
     });
 })();
+
+// Botão de mostrar/ocultar a senha: data-mostrar-senha="id do campo"
+document.querySelectorAll('[data-mostrar-senha]').forEach(function (botao) {
+    const campo = document.getElementById(botao.dataset.mostrarSenha);
+
+    botao.addEventListener('click', function () {
+        const mostrar = campo.type === 'password';
+        campo.type = mostrar ? 'text' : 'password';
+        botao.querySelector('.bi').className = 'bi bi-' + (mostrar ? 'eye-slash' : 'eye');
+        botao.setAttribute('aria-pressed', mostrar);
+    });
+});
+
+// Medidor de força da senha: um ponto por tamanho e por variedade de caracteres
+document.querySelectorAll('[data-forca-senha]').forEach(function (medidor) {
+    const campo = document.getElementById(medidor.dataset.forcaSenha);
+    const barra = medidor.querySelector('.progress-bar');
+    const texto = medidor.querySelector('span');
+    const niveis = [
+        ['Senha fraca', 'bg-danger', 25],
+        ['Senha razoável', 'bg-warning', 50],
+        ['Senha boa', 'bg-info', 75],
+        ['Senha forte', 'bg-success', 100]
+    ];
+
+    campo.addEventListener('input', function () {
+        const senha = campo.value;
+        const variedade = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter(function (regra) {
+            return regra.test(senha);
+        }).length;
+        let nivel = 0;
+
+        // Abaixo do mínimo de 8 caracteres é sempre fraca
+        if (senha.length >= 8) {
+            nivel = Math.min(3, Math.max(0, variedade - 1) + (senha.length >= 12 ? 1 : 0));
+        }
+
+        medidor.classList.toggle('d-none', senha === '');
+        barra.className = 'progress-bar ' + niveis[nivel][1];
+        barra.style.width = niveis[nivel][2] + '%';
+        texto.textContent = niveis[nivel][0];
+    });
+});

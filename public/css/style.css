@@ -302,6 +302,10 @@ a.card-via,
     color: var(--via-destaque) !important;
 }
 
+[data-bs-theme="dark"] .text-secondary {
+    color: #b6bdc5 !important;
+}
+
 [data-bs-theme="dark"] .text-danger {
     color: #ff8b96 !important;
 }
@@ -397,4 +401,18 @@ a.card-via,
     .voltar-topo:hover {
         transform: none;
     }
+}
+
+/* ----- Formulários ----- */
+
+.form-label {
+    font-weight: 600;
+}
+
+.input-group-text {
+    color: var(--via-destaque);
+}
+
+.forca-senha .progress {
+    height: 0.4rem;
 }
