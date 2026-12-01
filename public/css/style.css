@@ -451,3 +451,40 @@ a.card-via,
 :root:not([data-bs-theme]) .placa-aviso {
     color: #d99a00;
 }
+
+/* ----- Peças das telas do instrutor ----- */
+
+.icone-pequeno {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1.1rem;
+}
+
+.badge-tema {
+    background-color: color-mix(in srgb, var(--via-destaque), transparent 85%);
+    color: color-mix(in srgb, var(--via-destaque), #000 25%);
+}
+
+[data-bs-theme="dark"] .badge-tema {
+    color: var(--via-destaque);
+}
+
+.letra-circulo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background-color: var(--cor-principal);
+    color: #fff;
+    font-weight: 800;
+}
+
+.letra-neutra {
+    width: 1.5rem;
+    height: 1.5rem;
+    background-color: var(--via-amarelo);
+    color: var(--via-asfalto);
+    font-size: 0.8rem;
+}

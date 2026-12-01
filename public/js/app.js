@@ -231,3 +231,28 @@ document.querySelectorAll('[data-forca-senha]').forEach(function (medidor) {
         texto.textContent = niveis[nivel][0];
     });
 });
+
+// Selects com ícone ao lado: mostra o ícone da opção escolhida (option com data-icone)
+(function () {
+    function trocarIcone(select) {
+        const grupo = select.closest('.input-group');
+        const icone = grupo && grupo.querySelector('.input-group-text .bi');
+
+        if (!icone || !select.querySelector('option[data-icone]')) {
+            return;
+        }
+        icone.dataset.padrao = icone.dataset.padrao || icone.className;
+        const opcao = select.selectedOptions[0];
+        icone.className = opcao && opcao.dataset.icone ? 'bi bi-' + opcao.dataset.icone : icone.dataset.padrao;
+    }
+
+    // Um evento só no documento, para valer também nos selects criados depois
+    document.addEventListener('change', function (evento) {
+        if (evento.target.matches('select')) {
+            trocarIcone(evento.target);
+        }
+    });
+    window.addEventListener('pageshow', function () {
+        document.querySelectorAll('select').forEach(trocarIcone);
+    });
+})();
