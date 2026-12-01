@@ -51,4 +51,49 @@ class TemaController extends Controller
 
         return $errors;
     }
+
+    public function edit(int $id): void
+    {
+        $this->requireInstrutor();
+        $tema = $this->buscar($id);
+
+        $this->render('temas/edit', ['title' => 'Editar tema', 'tema' => $tema, 'old' => $tema]);
+    }
+
+    public function update(int $id): void
+    {
+        $this->requireInstrutor();
+        $this->checkCsrf();
+        $tema = $this->buscar($id);
+
+        $dados = TemaValidator::normalizar($_POST);
+        $errors = $this->validar($dados, $id);
+
+        if ($errors) {
+            $this->render('temas/edit', [
+                'title'  => 'Editar tema',
+                'tema'   => $tema,
+                'errors' => $errors,
+                'old'    => $dados,
+            ]);
+            return;
+        }
+
+        Tema::update($id, $dados);
+        $this->flash('success', 'Tema atualizado com sucesso.');
+        $this->redirect('tema/index');
+    }
+
+    // Busca o tema ou volta para a lista com aviso
+    private function buscar(int $id): array
+    {
+        $tema = Tema::find($id);
+
+        if ($tema === null) {
+            $this->flash('danger', 'Tema não encontrado.');
+            $this->redirect('tema/index');
+        }
+
+        return $tema;
+    }
 }

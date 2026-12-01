@@ -11,11 +11,12 @@
                 <th>Descrição</th>
                 <th class="text-center">Conteúdos</th>
                 <th class="text-center">Questões</th>
+                <th class="text-end">Ações</th>
             </tr>
         </thead>
         <tbody>
             <?php if (!$temas): ?>
-                <tr><td colspan="4" class="text-center text-secondary py-4">Nenhum tema cadastrado.</td></tr>
+                <tr><td colspan="5" class="text-center text-secondary py-4">Nenhum tema cadastrado.</td></tr>
             <?php endif; ?>
             <?php foreach ($temas as $t): ?>
                 <tr>
@@ -23,6 +24,9 @@
                     <td class="text-secondary"><?= e($t['descricao']) ?></td>
                     <td class="text-center"><?= (int) $t['total_conteudos'] ?></td>
                     <td class="text-center"><?= (int) $t['total_questoes'] ?></td>
+                    <td class="text-end text-nowrap">
+                        <a href="<?= url('tema/edit/' . $t['id']) ?>" class="btn btn-sm btn-outline-success" title="Editar"><i class="bi bi-pencil"></i></a>
+                    </td>
                 </tr>
             <?php endforeach; ?>
         </tbody>
