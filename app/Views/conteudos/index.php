@@ -5,6 +5,9 @@ $tipos = ConteudoValidator::TIPOS;
 ?>
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">Conteúdos</h1>
+    <?php if (is_instrutor()): ?>
+        <a href="<?= url('conteudo/create') ?>" class="btn btn-success"><i class="bi bi-plus-lg"></i> Novo conteúdo</a>
+    <?php endif; ?>
 </div>
 
 <form method="get" action="<?= url('conteudo/index') ?>" class="row g-2 mb-4">
