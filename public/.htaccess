@@ -1,0 +1,5 @@
+Options -Indexes
+RewriteEngine On
+# Se não for um arquivo que existe (css, js, imagem), quem responde é o index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
