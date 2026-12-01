@@ -99,14 +99,19 @@ EXIT;
 
 ### 4. Importe o banco
 
-> **Atenção:** o primeiro arquivo apaga e recria as tabelas. Importe cada arquivo **uma vez só**,
-> porque repetir os dois últimos duplica os dados.
+> **Atenção:** o primeiro arquivo apaga e recria as tabelas. Importe o 2º e o 3º **uma vez só**,
+> porque repetir esses dois duplica os dados. Do 4º em diante pode repetir sem problema.
 
 | Ordem | Arquivo | O que faz |
 |---|---|---|
 | 1º | `via_segura_db.sql` | Cria o banco, as permissões do `ctb`, as tabelas, o instrutor e os 4 temas |
 | 2º | `seed_conteudos.sql` | Adiciona 12 conteúdos, com 4 videoaulas |
 | 3º | `seed_questoes.sql` | Adiciona 40 questões |
+| 4º | `formularios.sql` | Cria as tabelas dos formulários e um formulário de exemplo |
+| 5º | `admin_site.sql` | Cria as configurações do site e os avisos |
+
+Para recomeçar do zero depois, apague o banco antes de importar tudo de novo (todos os dados somem):
+`DROP DATABASE via_segura_db;`
 
 **Linux:**
 
@@ -114,6 +119,8 @@ EXIT;
 sudo mysql --default-character-set=utf8mb4 < database/via_segura_db.sql
 mysql -u ctb -p --default-character-set=utf8mb4 < database/seed_conteudos.sql
 mysql -u ctb -p --default-character-set=utf8mb4 < database/seed_questoes.sql
+mysql -u ctb -p --default-character-set=utf8mb4 < database/formularios.sql
+mysql -u ctb -p --default-character-set=utf8mb4 < database/admin_site.sql
 ```
 
 **Windows** (se o root não tiver senha, aperte Enter quando ela for pedida):
@@ -122,6 +129,8 @@ mysql -u ctb -p --default-character-set=utf8mb4 < database/seed_questoes.sql
 mysql -u root -p --default-character-set=utf8mb4 < database/via_segura_db.sql
 mysql -u ctb -p --default-character-set=utf8mb4 < database/seed_conteudos.sql
 mysql -u ctb -p --default-character-set=utf8mb4 < database/seed_questoes.sql
+mysql -u ctb -p --default-character-set=utf8mb4 < database/formularios.sql
+mysql -u ctb -p --default-character-set=utf8mb4 < database/admin_site.sql
 ```
 
 ### 5. Configure a conexão
@@ -147,6 +156,21 @@ Acesse **http://localhost:8000** e deixe o terminal aberto. Para parar, aperte `
 - **Instrutor:** `instrutor@viasegura.local`, senha `instrutor123` (troque em **Meu perfil**)
 - **Aluno:** clique em **Criar conta** na página inicial
 - **Outro instrutor:** entre como instrutor e vá em **Usuários > Novo usuário**
+
+## Área de administração
+
+O instrutor é o administrador do sistema. O item **Administração** do menu abre a central
+(`admin/index`), com os números do sistema e os atalhos para gerenciar tudo:
+
+- **Configurações e avisos:** muda o nome do site, os textos da página inicial, o rodapé e a cor
+  principal, e publica avisos que aparecem no topo das páginas (para todos, só alunos ou só instrutores).
+- **Trilhas de aulas:** junta os conteúdos em uma sequência de aulas para o aluno estudar e marcar
+  como concluídas.
+- **Formulários dinâmicos:** cria formulários com os campos que quiser, recebe as respostas dos alunos
+  e baixa tudo em CSV.
+
+As tabelas dessas partes ficam em `formularios.sql`, `admin_site.sql` e `trilhas.sql`. Importe nessa
+ordem, depois do `via_segura_db.sql` e dos seeds.
 
 ## Problemas comuns
 

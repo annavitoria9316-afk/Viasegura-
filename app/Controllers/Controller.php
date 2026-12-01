@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+use App\Models\Aviso;
+use App\Models\Configuracao;
 use App\Models\Usuario;
 
 // Classe base: todos os controllers do sistema herdam dela
@@ -13,6 +15,9 @@ abstract class Controller
     protected function render(string $view, array $data = []): void
     {
         $data += ['title' => 'Início', 'errors' => [], 'old' => []];
+        // Toda view recebe as configurações do site e os avisos de quem está vendo
+        $data['site'] = Configuracao::todas();
+        $data['avisos'] = Aviso::ativosPara(usuario_logado()['perfil'] ?? null);
         $arquivoView = dirname(__DIR__) . '/Views/' . $view . '.php';
 
         extract($data); // cada chave do array vira uma variável na view

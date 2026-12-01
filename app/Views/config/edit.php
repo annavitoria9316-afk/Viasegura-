@@ -31,7 +31,7 @@
                 <div class="form-text">Usada no menu e nos botões. Prefira cores escuras, porque o texto é branco.</div>
             </div>
             <button class="btn btn-success">Salvar</button>
-            <a href="<?= url('home/index') ?>" class="btn btn-outline-secondary">Cancelar</a>
+            <a href="<?= url('admin/index') ?>" class="btn btn-outline-secondary">Cancelar</a>
         </form>
     </div>
 </div>

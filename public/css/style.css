@@ -1,19 +1,51 @@
-/* Identidade visual do Via Segura+: verde e amarelo do trânsito */
+/* Identidade visual do Via Segura+: cor principal (vem das configurações do site) e amarelo do trânsito */
 :root {
-    --via-verde: #0b6e4f;
     --via-amarelo: #ffc72c;
 }
 
 .navbar-via {
-    background-color: var(--via-verde);
+    background-color: var(--cor-principal);
     border-bottom: 4px solid var(--via-amarelo);
 }
 
+/* Nome grande: no celular quebra a linha, na tela larga termina com reticências */
+.navbar-via .navbar-brand {
+    max-width: calc(100% - 5rem);
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 1200px) {
+    .navbar-via .navbar-brand {
+        max-width: 16rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
 .hero-via {
-    background-color: var(--via-verde);
+    background-color: var(--cor-principal);
     color: #fff;
 }
 
+.btn-success {
+    --bs-btn-bg: var(--cor-principal);
+    --bs-btn-border-color: var(--cor-principal);
+    --bs-btn-hover-bg: color-mix(in srgb, var(--cor-principal), #000 15%);
+    --bs-btn-hover-border-color: color-mix(in srgb, var(--cor-principal), #000 15%);
+    --bs-btn-active-bg: color-mix(in srgb, var(--cor-principal), #000 25%);
+    --bs-btn-active-border-color: color-mix(in srgb, var(--cor-principal), #000 25%);
+    --bs-btn-disabled-bg: var(--cor-principal);
+    --bs-btn-disabled-border-color: var(--cor-principal);
+}
+
+.card-atalho {
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
 .card-atalho:hover {
-    border-color: var(--via-verde);
+    border-color: var(--cor-principal);
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
 }

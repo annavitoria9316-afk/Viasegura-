@@ -1,4 +1,8 @@
 <?php
+// A página 404 do index.php não passa pelo render(), por isso os valores são buscados aqui
+$site ??= App\Models\Configuracao::todas();
+$avisos ??= App\Models\Aviso::ativosPara(usuario_logado()['perfil'] ?? null);
+
 $usuario = usuario_logado();
 $flash = $_SESSION['flash'] ?? null;
 unset($_SESSION['flash']); // a mensagem aparece uma vez só
@@ -8,6 +12,7 @@ if ($usuario === null) {
     $links = ['home/index' => ['Início', 'house']];
 } elseif (is_instrutor()) {
     $links = [
+        'admin/index'       => ['Administração', 'gear'],
         'painel/index'      => ['Painel', 'speedometer2'],
         'usuario/index'     => ['Usuários', 'people'],
         'tema/index'        => ['Temas', 'tags'],
@@ -18,8 +23,9 @@ if ($usuario === null) {
     ];
 } else {
     $links = [
-        'conteudo/index' => ['Conteúdos', 'journal-text'],
-        'simulado/novo'  => ['Novo simulado', 'pencil-square'],
+        'conteudo/index'         => ['Conteúdos', 'journal-text'],
+        'formulario/disponiveis' => ['Formulários', 'ui-checks'],
+        'simulado/novo'          => ['Novo simulado', 'pencil-square'],
     ];
 }
 ?>
@@ -28,18 +34,19 @@ if ($usuario === null) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($title) ?> | Via Segura+</title>
+    <title><?= e($title) ?> | <?= e($site['nome_site']) ?></title>
     <link rel="icon" href="<?= asset('img/logo.svg') ?>" type="image/svg+xml">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="<?= asset('css/style.css') ?>">
+    <style>:root { --cor-principal: <?= e($site['cor_principal']) ?>; }</style>
 </head>
 <body class="d-flex flex-column min-vh-100">
 
 <nav class="navbar navbar-expand-xl navbar-dark navbar-via">
     <div class="container">
         <a class="navbar-brand fw-bold" href="<?= url('home/index') ?>">
-            <img src="<?= asset('img/logo.svg') ?>" alt="" width="32" height="32"> Via Segura+
+            <img src="<?= asset('img/logo.svg') ?>" alt="" width="32" height="32"> <?= e($site['nome_site']) ?>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Abrir menu">
             <span class="navbar-toggler-icon"></span>
@@ -49,7 +56,7 @@ if ($usuario === null) {
             <ul class="navbar-nav me-auto">
                 <?php foreach ($links as $rota => [$texto, $icone]): ?>
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= url($rota) ?>"><i class="bi bi-<?= $icone ?>"></i> <?= e($texto) ?></a>
+                        <a class="nav-link" href="<?= url($rota) ?>"><i class="bi bi-<?= $icone ?> d-xl-none d-xxl-inline"></i> <?= e($texto) ?></a>
                     </li>
                 <?php endforeach; ?>
             </ul>
@@ -82,6 +89,13 @@ if ($usuario === null) {
 </nav>
 
 <main class="container py-4 flex-grow-1">
+    <?php foreach ($avisos as $aviso): ?>
+        <div class="alert alert-<?= e($aviso['tipo']) ?> text-break" role="status">
+            <strong><?= e($aviso['titulo']) ?></strong><br>
+            <?= nl2br(e($aviso['mensagem'])) ?>
+        </div>
+    <?php endforeach; ?>
+
     <?php if ($flash): ?>
         <div class="alert alert-<?= e($flash['tipo']) ?> alert-dismissible fade show" role="alert">
             <?= e($flash['msg']) ?>
@@ -93,7 +107,7 @@ if ($usuario === null) {
 </main>
 
 <footer class="text-center text-secondary small py-3 border-top">
-    Via Segura+ — IF Baiano, Campus Guanambi
+    <?= e($site['texto_rodape']) ?>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

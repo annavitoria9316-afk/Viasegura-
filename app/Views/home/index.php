@@ -20,8 +20,8 @@ if (is_instrutor()) {
 
 <?php if ($usuario === null): ?>
     <section class="hero-via rounded-4 p-4 p-md-5 mb-4">
-        <h1 class="display-5 fw-bold">Aprenda o trânsito na prática</h1>
-        <p class="lead">O Via Segura+ ensina o Código de Trânsito Brasileiro com conteúdos por tema e simulados com correção automática.</p>
+        <h1 class="display-5 fw-bold text-break"><?= e($site['titulo_home']) ?></h1>
+        <p class="lead text-break"><?= nl2br(e($site['texto_home'])) ?></p>
         <a href="<?= url('auth/register') ?>" class="btn btn-warning btn-lg me-2 mb-2">Criar conta</a>
         <a href="<?= url('auth/login') ?>" class="btn btn-outline-light btn-lg mb-2">Entrar</a>
     </section>
