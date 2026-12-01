@@ -20,7 +20,7 @@ $barra = function (?string $media): string {
 <?php if (!$alunos): ?>
     <p class="text-secondary mb-4">Nenhum aluno cadastrado ainda.</p>
 <?php else: ?>
-    <div class="table-responsive mb-4">
+    <div class="table-responsive">
         <table class="table table-hover align-middle">
             <thead>
                 <tr>
@@ -42,7 +42,7 @@ $barra = function (?string $media): string {
             </tbody>
         </table>
     </div>
-    <p class="small text-secondary">Aprovação: simulados com nota igual ou maior que 7.</p>
+    <p class="small text-secondary mb-4">Aprovação: simulados com nota igual ou maior que 7.</p>
 <?php endif; ?>
 
 <h2 class="h5">Por tema</h2>

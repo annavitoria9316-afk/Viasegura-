@@ -8,7 +8,7 @@
         <thead>
             <tr>
                 <th>Nome</th>
-                <th>Descrição</th>
+                <th class="d-none d-md-table-cell">Descrição</th>
                 <th class="text-center">Conteúdos</th>
                 <th class="text-center">Questões</th>
                 <th class="text-end">Ações</th>
@@ -21,7 +21,7 @@
             <?php foreach ($temas as $t): ?>
                 <tr>
                     <td class="fw-semibold"><?= e($t['nome']) ?></td>
-                    <td class="text-secondary"><?= e($t['descricao']) ?></td>
+                    <td class="text-secondary d-none d-md-table-cell"><?= e($t['descricao']) ?></td>
                     <td class="text-center"><?= (int) $t['total_conteudos'] ?></td>
                     <td class="text-center"><?= (int) $t['total_questoes'] ?></td>
                     <td class="text-end text-nowrap">

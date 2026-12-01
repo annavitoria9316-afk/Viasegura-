@@ -54,10 +54,10 @@ $tipos = ConteudoValidator::TIPOS;
             <thead>
                 <tr>
                     <th>Título</th>
-                    <th>Tema</th>
-                    <th>Tipo</th>
+                    <th class="d-none d-md-table-cell">Tema</th>
+                    <th class="d-none d-md-table-cell">Tipo</th>
                     <th>Situação</th>
-                    <th>Publicado em</th>
+                    <th class="d-none d-lg-table-cell">Publicado em</th>
                     <th class="text-end">Ações</th>
                 </tr>
             </thead>
@@ -65,14 +65,14 @@ $tipos = ConteudoValidator::TIPOS;
                 <?php foreach ($conteudos as $c): ?>
                     <tr>
                         <td><a href="<?= url('conteudo/show/' . $c['id']) ?>" class="link-success"><?= e($c['titulo']) ?></a></td>
-                        <td><?= e($c['tema_nome']) ?></td>
-                        <td><?= e($tipos[$c['tipo']]) ?></td>
+                        <td class="d-none d-md-table-cell"><?= e($c['tema_nome']) ?></td>
+                        <td class="d-none d-md-table-cell"><?= e($tipos[$c['tipo']]) ?></td>
                         <td>
                             <span class="badge text-bg-<?= $c['situacao'] === 'publicado' ? 'success' : 'secondary' ?>">
                                 <?= e(ConteudoValidator::SITUACOES[$c['situacao']]) ?>
                             </span>
                         </td>
-                        <td><?= formatar_data($c['publicado_em']) ?></td>
+                        <td class="d-none d-lg-table-cell"><?= formatar_data($c['publicado_em']) ?></td>
                         <td class="text-end text-nowrap">
                             <a href="<?= url('conteudo/edit/' . $c['id']) ?>" class="btn btn-sm btn-outline-success" title="Editar"><i class="bi bi-pencil"></i></a>
                             <form method="post" action="<?= url('conteudo/delete/' . $c['id']) ?>" class="d-inline" onsubmit="return confirm('Confirma a exclusão?')"><?= csrf_field() ?><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>

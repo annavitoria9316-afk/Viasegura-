@@ -14,7 +14,7 @@ $cards = [
 
 <div class="row g-3 mb-4">
     <?php foreach ($cards as [$icone, $titulo, $numero, $detalhe]): ?>
-        <div class="col-sm-6 col-xl-3">
+        <div class="col-6 col-xl-3">
             <div class="card h-100">
                 <div class="card-body">
                     <i class="bi bi-<?= $icone ?> fs-2 text-success"></i>
