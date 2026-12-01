@@ -6,6 +6,7 @@ namespace App\Controllers;
 
 use App\Models\Formulario;
 use App\Models\FormularioCampo;
+use App\Models\FormularioResposta;
 use App\Validators\FormularioValidator;
 
 class FormularioController extends Controller
@@ -133,5 +134,42 @@ class FormularioController extends Controller
             'title'       => 'Formulários',
             'formularios' => Formulario::ativos($this->usuarioId()),
         ]);
+    }
+
+    public function responder(int $id): void
+    {
+        $this->requireLogin();
+        $formulario = $this->buscarAberto($id);
+
+        $this->render('formularios/responder', [
+            'title'      => $formulario['titulo'],
+            'formulario' => $formulario,
+            'campos'     => FormularioCampo::doFormulario($id),
+            'respostas'  => [],
+        ]);
+    }
+
+    // Formulário ativo que a pessoa ainda pode responder
+    private function buscarAberto(int $id): array
+    {
+        $formulario = Formulario::find($id);
+
+        if ($formulario === null || !$formulario['ativo']) {
+            http_response_code(404);
+            $this->render('errors/404', ['title' => 'Página não encontrada']);
+            exit;
+        }
+
+        if ($formulario['uma_resposta'] && FormularioResposta::jaRespondeu($id, $this->usuarioId())) {
+            $this->avisarRespondido();
+        }
+
+        return $formulario;
+    }
+
+    private function avisarRespondido(): void
+    {
+        $this->flash('warning', 'Você já respondeu este formulário.');
+        $this->redirect('formulario/disponiveis');
     }
 }

@@ -17,6 +17,9 @@
                     </div>
                     <h2 class="h5 text-break"><?= e($f['titulo']) ?></h2>
                     <p class="text-secondary text-break"><?= e(mb_strimwidth($f['descricao'] ?? '', 0, 150, '...')) ?></p>
+                    <?php if (!$fechado): ?>
+                        <a href="<?= url('formulario/responder/' . $f['id']) ?>" class="btn btn-success mt-auto"><i class="bi bi-pencil-square"></i> Responder</a>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
