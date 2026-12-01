@@ -145,4 +145,24 @@ class ConteudoController extends Controller
         $this->flash('success', 'Conteúdo excluído com sucesso.');
         $this->redirect('conteudo/index');
     }
+
+    // Página do conteúdo (RF009)
+    public function show(int $id): void
+    {
+        $this->requireLogin();
+        $conteudo = Conteudo::find($id);
+
+        // RN006: para o aluno, rascunho é como se não existisse
+        if ($conteudo === null || ($conteudo['situacao'] !== 'publicado' && !is_instrutor())) {
+            http_response_code(404);
+            $this->render('errors/404', ['title' => 'Página não encontrada']);
+            return;
+        }
+
+        $this->render('conteudos/show', [
+            'title'    => $conteudo['titulo'],
+            'conteudo' => $conteudo,
+            'video'    => Conteudo::youtubeEmbed($conteudo['video_url']),
+        ]);
+    }
 }

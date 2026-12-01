@@ -64,7 +64,7 @@ $tipos = ConteudoValidator::TIPOS;
             <tbody>
                 <?php foreach ($conteudos as $c): ?>
                     <tr>
-                        <td><?= e($c['titulo']) ?></td>
+                        <td><a href="<?= url('conteudo/show/' . $c['id']) ?>" class="link-success"><?= e($c['titulo']) ?></a></td>
                         <td><?= e($c['tema_nome']) ?></td>
                         <td><?= e($tipos[$c['tipo']]) ?></td>
                         <td>
