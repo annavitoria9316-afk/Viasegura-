@@ -1,5 +1,6 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">Questões</h1>
+    <a href="<?= url('questao/create') ?>" class="btn btn-success"><i class="bi bi-plus-lg"></i> Nova questão</a>
 </div>
 
 <form method="get" action="<?= url('questao/index') ?>" class="row g-2 mb-3">
