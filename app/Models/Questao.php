@@ -120,4 +120,21 @@ class Questao
 
         return $stmt->fetchAll();
     }
+
+    // Questões pelos ids (completas, usadas na correção)
+    public static function findMany(array $ids): array
+    {
+        if (!$ids) {
+            return [];
+        }
+
+        $marcadores = implode(', ', array_fill(0, count($ids), '?')); // ?, ?, ?...
+        // FIELD mantém a ordem em que as questões foram sorteadas
+        $stmt = Database::connect()->prepare(
+            "SELECT * FROM questoes WHERE id IN ($marcadores) ORDER BY FIELD(id, $marcadores)"
+        );
+        $stmt->execute([...$ids, ...$ids]);
+
+        return $stmt->fetchAll();
+    }
 }

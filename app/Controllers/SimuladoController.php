@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Models\Questao;
+use App\Models\Simulado;
 use App\Models\Tema;
 
 // Simulados: aluno e instrutor podem fazer
@@ -53,5 +54,42 @@ class SimuladoController extends Controller
         ];
 
         $this->render('simulados/responder', ['title' => 'Simulado', 'questoes' => $questoes]);
+    }
+
+    // Corrige o simulado que está na sessão e grava o resultado (RF012)
+    public function corrigir(): void
+    {
+        $this->requireLogin();
+        $this->checkCsrf();
+
+        $simulado = $_SESSION['simulado_atual'] ?? null;
+        $questoes = Questao::findMany($simulado['questoes'] ?? []);
+
+        if (!$questoes) {
+            $this->flash('warning', 'Nenhum simulado em andamento. Comece um novo.');
+            $this->redirect('simulado/novo');
+        }
+
+        $enviadas = is_array($_POST['respostas'] ?? null) ? $_POST['respostas'] : [];
+        $respostas = [];
+
+        // Percorre só as questões da sessão: ids a mais no formulário são ignorados
+        foreach ($questoes as $questao) {
+            $marcada = $enviadas[$questao['id']] ?? null;
+            if (!in_array($marcada, ['A', 'B', 'C', 'D'], true)) {
+                $marcada = null; // em branco conta como erro (RN010)
+            }
+
+            $respostas[] = [
+                'questao_id'       => (int) $questao['id'],
+                'resposta_marcada' => $marcada,
+                'acertou'          => $marcada === $questao['correta'],
+            ];
+        }
+
+        $id = Simulado::salvar($this->usuarioId(), $simulado['tema_id'], $respostas);
+        unset($_SESSION['simulado_atual']);
+
+        $this->redirect('simulado/resultado/' . $id);
     }
 }
