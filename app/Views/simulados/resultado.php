@@ -52,5 +52,6 @@
         <?php endforeach; ?>
 
         <a href="<?= url('simulado/novo') ?>" class="btn btn-success">Novo simulado</a>
+        <a href="<?= url('simulado/historico') ?>" class="btn btn-outline-secondary">Meu histórico</a>
     </div>
 </div>

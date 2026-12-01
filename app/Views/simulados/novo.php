@@ -19,7 +19,7 @@
                     </label>
                 <?php endforeach; ?>
             </div>
-            <button class="btn btn-success"><i class="bi bi-play-fill"></i> Começar simulado</button>
+            <div class="d-grid d-sm-block"><button class="btn btn-success btn-lg"><i class="bi bi-play-fill"></i> Começar simulado</button></div>
         </form>
     </div>
 </div>

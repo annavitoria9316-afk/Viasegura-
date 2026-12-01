@@ -22,7 +22,7 @@
                     </div>
                 </div>
             <?php endforeach; ?>
-            <button class="btn btn-success"><i class="bi bi-check2-circle"></i> Enviar respostas</button>
+            <div class="d-grid d-sm-block"><button class="btn btn-success btn-lg"><i class="bi bi-check2-circle"></i> Enviar respostas</button></div>
         </form>
     </div>
 </div>
