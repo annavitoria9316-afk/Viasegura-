@@ -58,4 +58,16 @@ class Simulado
 
         return $stmt->fetch() ?: null;
     }
+
+    // Simulados do usuário, do mais novo para o mais antigo (RF013)
+    public static function historico(int $usuarioId): array
+    {
+        $stmt = Database::connect()->prepare(
+            'SELECT s.*, t.nome AS tema FROM simulados s LEFT JOIN temas t ON t.id = s.tema_id
+             WHERE s.usuario_id = ? ORDER BY s.feito_em DESC, s.id DESC'
+        );
+        $stmt->execute([$usuarioId]);
+
+        return $stmt->fetchAll();
+    }
 }

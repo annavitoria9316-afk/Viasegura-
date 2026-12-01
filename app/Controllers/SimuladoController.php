@@ -118,4 +118,17 @@ class SimuladoController extends Controller
         $this->render('errors/404', ['title' => 'Página não encontrada']);
         exit;
     }
+
+    // Simulados que o próprio usuário já fez (RF013)
+    public function historico(): void
+    {
+        $this->requireLogin();
+
+        $simulados = Simulado::historico($this->usuarioId());
+        foreach ($simulados as $i => $s) {
+            $simulados[$i]['aprovado'] = Simulado::aprovado((int) $s['acertos'], (int) $s['total_questoes']);
+        }
+
+        $this->render('simulados/historico', ['title' => 'Meu histórico', 'simulados' => $simulados]);
+    }
 }
