@@ -1,0 +1,82 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models;
+
+use App\Config\Database;
+use PDO;
+
+class Questao
+{
+    // Todas as questões com o nome do tema, com filtro opcional por tema (RF010)
+    public static function all(?int $temaId = null): array
+    {
+        $sql = 'SELECT q.*, t.nome AS tema FROM questoes q JOIN temas t ON t.id = q.tema_id';
+        $valores = [];
+
+        if ($temaId !== null) {
+            $sql .= ' WHERE q.tema_id = ?';
+            $valores[] = $temaId;
+        }
+
+        $stmt = Database::connect()->prepare($sql . ' ORDER BY t.nome, q.id');
+        $stmt->execute($valores);
+
+        return $stmt->fetchAll();
+    }
+
+    // Uma questão pelo id, ou null se não existir
+    public static function find(int $id): ?array
+    {
+        $stmt = Database::connect()->prepare('SELECT * FROM questoes WHERE id = ?');
+        $stmt->execute([$id]);
+
+        return $stmt->fetch() ?: null;
+    }
+
+    // Grava a questão e devolve o id criado
+    public static function create(array $dados): int
+    {
+        $pdo = Database::connect();
+        $stmt = $pdo->prepare(
+            'INSERT INTO questoes (tema_id, enunciado, alternativa_a, alternativa_b, alternativa_c,
+                                   alternativa_d, correta, explicacao)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+        );
+        $stmt->execute(self::valores($dados));
+
+        return (int) $pdo->lastInsertId();
+    }
+
+    public static function update(int $id, array $dados): void
+    {
+        $stmt = Database::connect()->prepare(
+            'UPDATE questoes SET tema_id = ?, enunciado = ?, alternativa_a = ?, alternativa_b = ?,
+                    alternativa_c = ?, alternativa_d = ?, correta = ?, explicacao = ?
+             WHERE id = ?'
+        );
+        $stmt->execute([...self::valores($dados), $id]);
+    }
+
+    public static function delete(int $id): void
+    {
+        $stmt = Database::connect()->prepare('DELETE FROM questoes WHERE id = ?');
+        $stmt->execute([$id]);
+    }
+
+    // Valores na mesma ordem das colunas usadas no INSERT e no UPDATE
+    private static function valores(array $dados): array
+    {
+        return [
+            $dados['tema_id'],
+            $dados['enunciado'],
+            $dados['alternativa_a'],
+            $dados['alternativa_b'],
+            $dados['alternativa_c'],
+            $dados['alternativa_d'],
+            $dados['correta'],
+            $dados['explicacao'],
+        ];
+    }
+}
