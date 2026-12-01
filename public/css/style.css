@@ -488,3 +488,52 @@ a.card-via,
     color: var(--via-asfalto);
     font-size: 0.8rem;
 }
+
+/* ----- Painel, prévias e montador de formulários ----- */
+
+.numero-destaque {
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.coluna-barra {
+    width: 45%;
+    min-width: 8rem;
+}
+
+.previa-mensagem {
+    white-space: pre-line;
+}
+
+.previa-cor {
+    overflow: hidden;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 1rem;
+}
+
+.previa-menu {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--cor-previa);
+    color: #fff;
+}
+
+.previa-botao {
+    display: inline-block;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.375rem;
+    background-color: var(--cor-previa);
+    color: #fff;
+}
+
+.cartao-campo {
+    border-left: 4px solid var(--via-amarelo);
+}
+
+.form-check-input:checked {
+    background-color: var(--cor-principal);
+    border-color: var(--cor-principal);
+}

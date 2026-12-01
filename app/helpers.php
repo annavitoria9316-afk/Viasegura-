@@ -145,3 +145,24 @@ function menu_ativo(string $rota): bool
 
     return explode('/', $atual)[0] === explode('/', $rota)[0];
 }
+
+// Ícone de cada tipo de campo dos formulários
+function icone_campo(string $tipo): string
+{
+    return match ($tipo) {
+        'texto_longo' => 'text-paragraph',
+        'numero'      => '123',
+        'email'       => 'envelope',
+        'data'        => 'calendar-event',
+        'selecao'     => 'menu-button-wide',
+        'multipla'    => 'ui-checks',
+        'sim_nao'     => 'toggle-on',
+        default       => 'input-cursor-text',
+    };
+}
+
+// Cor do Bootstrap conforme a nota: vermelho < 5, amarelo de 5 a 7, verde >= 7
+function cor_nota(float $nota): string
+{
+    return $nota >= 7 ? 'success' : ($nota >= 5 ? 'warning' : 'danger');
+}

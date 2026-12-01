@@ -256,3 +256,63 @@ document.querySelectorAll('[data-forca-senha]').forEach(function (medidor) {
         document.querySelectorAll('select').forEach(trocarIcone);
     });
 })();
+
+// Prévia do aviso: acompanha o que é digitado no formulário
+(function () {
+    const previa = document.querySelector('[data-previa-aviso]');
+    if (!previa) {
+        return;
+    }
+    const titulo = document.getElementById('titulo');
+    const mensagem = document.getElementById('mensagem');
+    const tipo = document.getElementById('tipo');
+
+    function atualizar() {
+        previa.querySelector('[data-previa-titulo]').textContent = titulo.value.trim() || 'Título do aviso';
+        previa.querySelector('[data-previa-mensagem]').textContent = mensagem.value.trim() || 'A mensagem aparece aqui.';
+        previa.className = previa.className.replace(/alert-\w+/, 'alert-' + tipo.value);
+        previa.querySelector('.bi').className = 'bi bi-' + tipo.selectedOptions[0].dataset.icone + ' fs-4 lh-1';
+    }
+
+    [titulo, mensagem, tipo].forEach(function (campo) {
+        campo.addEventListener('input', atualizar);
+    });
+    window.addEventListener('pageshow', atualizar);
+})();
+
+// Prévia da cor e do nome do site nas configurações
+(function () {
+    const previa = document.getElementById('previa-cor');
+    if (!previa) {
+        return;
+    }
+    const cor = document.getElementById('cor_principal');
+    const nome = document.getElementById('nome_site');
+
+    function atualizar() {
+        previa.style.setProperty('--cor-previa', cor.value);
+        previa.querySelector('[data-previa-codigo]').textContent = cor.value;
+        previa.querySelector('[data-previa-nome]').textContent = nome.value;
+    }
+
+    cor.addEventListener('input', atualizar);
+    nome.addEventListener('input', atualizar);
+    window.addEventListener('pageshow', atualizar);
+})();
+
+// Montador de formulários: o ícone do card acompanha o tipo do campo
+(function () {
+    function trocar(select) {
+        const icone = select.closest('[data-campo]').querySelector('[data-icone-tipo]');
+        icone.className = 'bi bi-' + select.selectedOptions[0].dataset.icone;
+    }
+
+    document.addEventListener('change', function (evento) {
+        if (evento.target.matches('[data-campo] [data-tipo]')) {
+            trocar(evento.target);
+        }
+    });
+    window.addEventListener('pageshow', function () {
+        document.querySelectorAll('[data-campo] [data-tipo]').forEach(trocar);
+    });
+})();

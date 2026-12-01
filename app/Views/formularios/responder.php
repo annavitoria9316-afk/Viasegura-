@@ -1,12 +1,15 @@
 <?php
 // Tipos que usam um <input> comum: tipo do campo => type do HTML
 $inputs = ['texto' => 'text', 'numero' => 'number', 'email' => 'email', 'data' => 'date'];
+
+$icone = 'clipboard-check';
+$titulo = $formulario['titulo'];
+$subtitulo = 'Os campos com * são obrigatórios.';
 ?>
 <div class="row justify-content-center">
     <div class="col-lg-8">
-        <h1 class="h3 mb-1 text-break"><?= e($formulario['titulo']) ?></h1>
+        <?php require __DIR__ . '/../partials/cabecalho.php'; ?>
         <p class="text-secondary text-break"><?= nl2br(e($formulario['descricao'])) ?></p>
-        <p class="small text-secondary">Os campos com <span class="text-danger">*</span> são obrigatórios.</p>
 
         <form method="post" action="<?= url('formulario/enviar/' . $formulario['id']) ?>" novalidate>
             <?= csrf_field() ?>
@@ -19,9 +22,9 @@ $inputs = ['texto' => 'text', 'numero' => 'number', 'email' => 'email', 'data' =
                 $emGrupo = in_array($c['tipo'], ['multipla', 'sim_nao'], true);
                 $opcoes = $c['tipo'] === 'sim_nao' ? ['Sim', 'Não'] : $c['lista'];
             ?>
-                <div class="mb-4" <?= $emGrupo ? 'role="group" aria-labelledby="titulo_' . $id . '"' : '' ?>>
+                <div class="card-via sem-hover p-4 mb-3" <?= $emGrupo ? 'role="group" aria-labelledby="titulo_' . $id . '"' : '' ?>>
                     <label class="form-label fw-semibold text-break" <?= $emGrupo ? 'id="titulo_' . $id . '"' : 'for="' . $id . '"' ?>>
-                        <?= e($c['rotulo']) ?><?php if ($c['obrigatorio']): ?> <span class="text-danger">*</span><?php endif; ?>
+                        <i class="bi bi-<?= icone_campo($c['tipo']) ?> text-success" aria-hidden="true"></i> <?= e($c['rotulo']) ?><?php if ($c['obrigatorio']): ?> <span class="text-danger">*</span><?php endif; ?>
                     </label>
 
                     <?php if (isset($inputs[$c['tipo']])): ?>
@@ -52,8 +55,8 @@ $inputs = ['texto' => 'text', 'numero' => 'number', 'email' => 'email', 'data' =
                 </div>
             <?php endforeach; ?>
 
-            <button class="btn btn-success">Enviar respostas</button>
-            <a href="<?= url('formulario/disponiveis') ?>" class="btn btn-outline-secondary">Cancelar</a>
+            <button class="btn btn-success"><i class="bi bi-send" aria-hidden="true"></i> Enviar respostas</button>
+            <a href="<?= url('formulario/disponiveis') ?>" class="btn btn-outline-secondary"><i class="bi bi-x-lg" aria-hidden="true"></i> Cancelar</a>
         </form>
     </div>
 </div>
