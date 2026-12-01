@@ -95,3 +95,119 @@
 .destaque-admin {
     border-left: 6px solid var(--via-amarelo);
 }
+
+/* ----- Escolher e responder o simulado ----- */
+
+.cartao-opcao,
+.alternativa {
+    position: relative; /* segura o campo escondido dentro do card */
+    cursor: pointer;
+}
+
+.cartao-opcao {
+    border: 2px solid transparent;
+}
+
+.cartao-opcao .marca-opcao {
+    color: var(--via-destaque);
+    font-size: 1.5rem;
+    visibility: hidden;
+}
+
+.cartao-opcao:has(:checked) {
+    border-color: var(--via-destaque);
+}
+
+.cartao-opcao:has(:checked) .marca-opcao {
+    visibility: visible;
+}
+
+.cartao-opcao:has(:focus-visible),
+.alternativa:has(:focus-visible) {
+    outline: 3px solid var(--via-foco);
+    outline-offset: 2px;
+}
+
+.cartao-opcao.desabilitado {
+    cursor: not-allowed;
+    background-color: var(--bs-secondary-bg);
+    box-shadow: none;
+}
+
+.cartao-opcao.desabilitado .icone-redondo {
+    --cor-icone: var(--bs-secondary-color);
+}
+
+.barra-simulado {
+    position: sticky;
+    top: 0.5rem;
+    z-index: 1015;
+    box-shadow: var(--via-sombra-hover);
+}
+
+.bolinha {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 2px solid var(--via-destaque);
+    border-radius: 50%;
+    color: var(--via-destaque);
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.bolinha.respondida {
+    border-color: var(--cor-principal);
+    background-color: var(--cor-principal);
+    color: #fff;
+}
+
+/* A questão não fica escondida atrás da barra fixa */
+.questao {
+    scroll-margin-top: 9.5rem;
+}
+
+.alternativa {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.6rem;
+    padding: 0.7rem 0.9rem;
+    border: 2px solid var(--bs-border-color);
+    border-radius: 1rem;
+    scroll-margin-top: 9.5rem;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.alternativa input {
+    scroll-margin-top: 10rem;
+}
+
+.alternativa:hover {
+    border-color: var(--via-destaque);
+}
+
+.alternativa:has(:checked) {
+    border-color: var(--via-destaque);
+    background-color: color-mix(in srgb, var(--via-destaque), transparent 88%);
+}
+
+.letra-alternativa {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background-color: var(--bs-secondary-bg);
+    font-weight: 800;
+}
+
+.alternativa:has(:checked) .letra-alternativa {
+    background-color: var(--cor-principal);
+    color: #fff;
+}
