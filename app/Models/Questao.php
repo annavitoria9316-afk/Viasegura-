@@ -96,4 +96,28 @@ class Questao
             'total' => (int) array_sum(array_column($temas, 'quantidade')),
         ];
     }
+
+    // Quantidade de questões de um tema (ou de todos)
+    public static function contar(?int $temaId): int
+    {
+        $stmt = Database::connect()->prepare('SELECT COUNT(*) FROM questoes WHERE (? IS NULL OR tema_id = ?)');
+        $stmt->execute([$temaId, $temaId]);
+
+        return (int) $stmt->fetchColumn();
+    }
+
+    // Sorteia questões para o simulado, sem trazer a alternativa correta
+    public static function sortear(?int $temaId, int $quantidade = 10): array
+    {
+        $stmt = Database::connect()->prepare(
+            'SELECT id, enunciado, alternativa_a, alternativa_b, alternativa_c, alternativa_d
+             FROM questoes WHERE (? IS NULL OR tema_id = ?) ORDER BY RAND() LIMIT ?'
+        );
+        $stmt->bindValue(1, $temaId, $temaId === null ? PDO::PARAM_NULL : PDO::PARAM_INT);
+        $stmt->bindValue(2, $temaId, $temaId === null ? PDO::PARAM_NULL : PDO::PARAM_INT);
+        $stmt->bindValue(3, $quantidade, PDO::PARAM_INT); // LIMIT precisa ser número
+        $stmt->execute();
+
+        return $stmt->fetchAll();
+    }
 }
