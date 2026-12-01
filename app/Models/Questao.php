@@ -79,4 +79,21 @@ class Questao
             $dados['explicacao'],
         ];
     }
+
+    // Todos os temas com a quantidade de questões (até os zerados) e o total geral
+    public static function contarPorTema(): array
+    {
+        $temas = Database::connect()
+            ->query(
+                'SELECT t.id, t.nome, COUNT(q.id) AS quantidade
+                 FROM temas t LEFT JOIN questoes q ON q.tema_id = t.id
+                 GROUP BY t.id, t.nome ORDER BY t.nome'
+            )
+            ->fetchAll();
+
+        return [
+            'temas' => $temas,
+            'total' => (int) array_sum(array_column($temas, 'quantidade')),
+        ];
+    }
 }
