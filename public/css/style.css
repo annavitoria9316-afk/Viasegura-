@@ -416,3 +416,38 @@ a.card-via,
 .forca-senha .progress {
     height: 0.4rem;
 }
+
+/* ----- Perfil e páginas de erro ----- */
+
+.dados-perfil dt {
+    color: var(--bs-secondary-color);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.dados-perfil dt .bi {
+    color: var(--via-destaque);
+}
+
+.placa-erro {
+    display: block;
+    font-size: 8rem;
+    line-height: 1;
+}
+
+.placa-proibido {
+    color: #c82333;
+}
+
+[data-bs-theme="dark"] .placa-proibido {
+    color: #ff6b78;
+}
+
+.placa-aviso {
+    color: var(--via-amarelo);
+}
+
+[data-bs-theme="light"] .placa-aviso,
+:root:not([data-bs-theme]) .placa-aviso {
+    color: #d99a00;
+}
