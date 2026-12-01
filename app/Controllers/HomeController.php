@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+use App\Models\Conteudo;
+
 class HomeController extends Controller
 {
     // Página inicial: a view muda conforme o perfil de quem acessa
@@ -14,6 +16,13 @@ class HomeController extends Controller
             $this->requireLogin();
         }
 
-        $this->render('home/index', ['title' => 'Início']);
+        if (usuario_logado() === null) {
+            $dados = [
+                'numeros' => Conteudo::numerosPublicados(),
+                'temas'   => Conteudo::publicadosPorTema(),
+            ];
+        }
+
+        $this->render('home/index', ($dados ?? []) + ['title' => 'Início']);
     }
 }

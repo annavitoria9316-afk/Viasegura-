@@ -1,1 +1,91 @@
 /* Estilos das páginas de início, simulados, conteúdos e trilhas */
+
+/* ----- Peças usadas em várias páginas ----- */
+
+.titulo-secao {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.titulo-secao::after {
+    content: "";
+    display: block;
+    width: 5.25rem;
+    height: 5px;
+    margin: 0.6rem auto 0;
+    border-radius: 3px;
+    background: repeating-linear-gradient(90deg, var(--via-amarelo) 0 18px, transparent 18px 33px);
+}
+
+.texto-destaque {
+    color: var(--via-destaque);
+}
+
+.icone-grande {
+    width: 4.5rem;
+    height: 4.5rem;
+    font-size: 2.1rem;
+}
+
+/* ----- Página inicial do visitante ----- */
+
+/* Mais contraste para o texto branco sobre a cor principal */
+.hero-inicio {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--cor-principal), #000 12%), color-mix(in srgb, var(--cor-principal), #000 42%));
+}
+
+.hero-via :focus-visible {
+    outline-color: var(--via-amarelo);
+}
+
+.ilustracao-via {
+    width: 100%;
+    max-width: 22rem;
+    height: auto;
+}
+
+.luz {
+    opacity: 0.18;
+}
+
+.luz-vermelha { fill: #ff4d4d; }
+.luz-amarela { fill: #ffc72c; }
+.luz-verde { fill: #3ddc84; opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .luz { animation: acender 6s infinite; }
+    .luz-verde { opacity: 0.18; }
+    .luz-amarela { animation-delay: 2s; }
+    .luz-vermelha { animation-delay: 4s; }
+}
+
+@keyframes acender {
+    0%, 31% { opacity: 1; }
+    34%, 97% { opacity: 0.18; }
+    100% { opacity: 1; }
+}
+
+.cartao-passo {
+    position: relative;
+}
+
+.numero-passo {
+    position: absolute;
+    top: 0.75rem;
+    left: 1rem;
+    color: var(--via-destaque);
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1;
+    opacity: 0.35;
+}
+
+.faq-via {
+    --bs-accordion-border-radius: 1rem;
+    --bs-accordion-inner-border-radius: calc(1rem - 1px);
+    --bs-accordion-active-bg: color-mix(in srgb, var(--via-destaque), transparent 88%);
+    --bs-accordion-active-color: var(--bs-body-color);
+    --bs-accordion-btn-focus-box-shadow: inset 0 0 0 3px var(--via-foco);
+    box-shadow: var(--via-sombra);
+    border-radius: 1rem;
+}

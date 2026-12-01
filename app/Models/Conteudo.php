@@ -113,4 +113,31 @@ class Conteudo
             ? 'https://www.youtube.com/embed/' . $partes[1]
             : null;
     }
+
+    // Números da página inicial: só conta o que está publicado
+    public static function numerosPublicados(): array
+    {
+        return Database::connect()
+            ->query(
+                "SELECT (SELECT COUNT(*) FROM conteudos WHERE situacao = 'publicado' AND tipo = 'videoaula') AS videoaulas,
+                        (SELECT COUNT(*) FROM conteudos WHERE situacao = 'publicado' AND tipo = 'artigo') AS artigos,
+                        (SELECT COUNT(*) FROM questoes) AS questoes,
+                        (SELECT COUNT(*) FROM temas) AS temas"
+            )
+            ->fetch();
+    }
+
+    // Temas com a quantidade de conteúdos publicados de cada um
+    public static function publicadosPorTema(): array
+    {
+        return Database::connect()
+            ->query(
+                "SELECT t.id, t.nome, t.descricao, COUNT(c.id) AS total
+                 FROM temas t
+                 LEFT JOIN conteudos c ON c.tema_id = t.id AND c.situacao = 'publicado'
+                 GROUP BY t.id, t.nome, t.descricao
+                 ORDER BY t.nome"
+            )
+            ->fetchAll();
+    }
 }
