@@ -77,3 +77,71 @@ function erro_campo(array $errors, string $campo): string
         ? '<div class="invalid-feedback">' . e($errors[$campo]) . '</div>'
         : '';
 }
+
+// Ícone (Bootstrap Icons) de cada tema
+function icone_tema(string $nome): string
+{
+    return match (mb_strtolower(trim($nome))) {
+        'sinalização'        => 'sign-stop',
+        'infrações'          => 'exclamation-octagon',
+        'direção defensiva'  => 'shield-check',
+        'primeiros socorros' => 'heart-pulse',
+        default              => 'book',
+    };
+}
+
+// Ícone de cada tipo de conteúdo
+function icone_tipo(string $tipo): string
+{
+    return match ($tipo) {
+        'videoaula' => 'play-circle',
+        'dica'      => 'lightbulb',
+        default     => 'file-earmark-text',
+    };
+}
+
+// Ícone de cada tipo de aviso (o mesmo serve para as mensagens flash)
+function icone_aviso(string $tipo): string
+{
+    return match ($tipo) {
+        'success' => 'check-circle-fill',
+        'warning' => 'exclamation-triangle-fill',
+        'danger'  => 'exclamation-octagon-fill',
+        default   => 'info-circle-fill',
+    };
+}
+
+// Iniciais do nome, para o avatar: "Anna Vitória" -> AV
+function iniciais(string $nome): string
+{
+    $partes = preg_split('/\s+/u', trim($nome), -1, PREG_SPLIT_NO_EMPTY);
+    $letras = mb_substr($partes[0] ?? '?', 0, 1);
+
+    if (count($partes) > 1) {
+        $letras .= mb_substr(end($partes), 0, 1);
+    }
+
+    return mb_strtoupper($letras);
+}
+
+// Rota aberta agora, para destacar o item do menu: 'tema/index'
+function rota_atual(): string
+{
+    $caminho = rawurldecode(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
+    $rota = $_GET['url'] ?? substr($caminho, strlen(BASE_URL));
+    $partes = explode('/', is_string($rota) ? trim($rota, '/') : '');
+
+    return strtolower(($partes[0] ?: 'home') . '/' . ($partes[1] ?? 'index'));
+}
+
+// Diz se o item do menu é o da página aberta. O painel tem dois itens, por isso compara a rota inteira
+function menu_ativo(string $rota): bool
+{
+    $atual = rota_atual();
+
+    if (str_starts_with($rota, 'painel/') || str_starts_with($rota, 'simulado/historico') || $atual === 'simulado/historico') {
+        return $atual === $rota;
+    }
+
+    return explode('/', $atual)[0] === explode('/', $rota)[0];
+}

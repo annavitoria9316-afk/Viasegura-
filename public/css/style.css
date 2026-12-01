@@ -1,11 +1,73 @@
-/* Identidade visual do Via Segura+: cor principal (vem das configurações do site) e amarelo do trânsito */
+/* Identidade visual do Via Segura+: cor principal (vem das configurações do site),
+   amarelo da sinalização e cinza asfalto */
 :root {
     --via-amarelo: #ffc72c;
+    --via-asfalto: #2b2f36;
+    --via-fundo: #f5f7f6;
+    --via-foco: #2b2f36;
+    --via-sombra: 0 0.25rem 1rem rgba(43, 47, 54, 0.08);
+    --via-sombra-hover: 0 0.75rem 1.75rem rgba(43, 47, 54, 0.16);
+    --via-destaque: var(--cor-principal);
 }
+
+[data-bs-theme="dark"] {
+    --via-fundo: #15181c;
+    --via-foco: #ffc72c;
+    --via-sombra: 0 0.25rem 1rem rgba(0, 0, 0, 0.4);
+    --via-sombra-hover: 0 0.75rem 1.75rem rgba(0, 0, 0, 0.6);
+    /* Clareia a cor principal para dar contraste no fundo escuro */
+    --via-destaque: color-mix(in srgb, var(--cor-principal), #fff 50%);
+}
+
+body {
+    font-family: "Nunito", system-ui, sans-serif;
+    background-color: var(--via-fundo);
+}
+
+h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .h6 {
+    font-weight: 800;
+}
+
+/* ----- Acessibilidade ----- */
+
+:focus-visible {
+    outline: 3px solid var(--via-foco);
+    outline-offset: 2px;
+}
+
+.navbar-via :focus-visible,
+.rodape-via :focus-visible {
+    outline-color: var(--via-amarelo);
+}
+
+.navbar-via .dropdown-menu :focus-visible {
+    outline-color: var(--via-foco);
+    outline-offset: -3px;
+}
+
+main:focus {
+    outline: none;
+}
+
+.pular-conteudo {
+    position: absolute;
+    top: -4rem;
+    left: 1rem;
+    z-index: 1100;
+    padding: 0.5rem 1rem;
+    border-radius: 0 0 0.75rem 0.75rem;
+    background-color: var(--via-amarelo);
+    color: var(--via-asfalto);
+}
+
+.pular-conteudo:focus {
+    top: 0;
+}
+
+/* ----- Menu ----- */
 
 .navbar-via {
     background-color: var(--cor-principal);
-    border-bottom: 4px solid var(--via-amarelo);
 }
 
 /* Nome grande: no celular quebra a linha, na tela larga termina com reticências */
@@ -15,19 +77,205 @@
     overflow-wrap: anywhere;
 }
 
+.navbar-via .navbar-nav > .nav-item > .nav-link {
+    width: 100%;
+    padding-inline: 0.75rem;
+    border-radius: 0.75rem;
+    color: #fff;
+    text-align: left;
+}
+
+.navbar-via .navbar-nav > .nav-item > .nav-link:hover,
+.navbar-via .navbar-nav > .nav-item > .nav-link.show {
+    background-color: rgba(0, 0, 0, 0.18);
+}
+
+.navbar-via .navbar-nav > .nav-item > .nav-link.active {
+    background-color: rgba(0, 0, 0, 0.28);
+    box-shadow: inset 0 -3px 0 var(--via-amarelo);
+    font-weight: 600;
+}
+
+.navbar-via .dropdown-menu {
+    padding: 0.5rem;
+    border: 0;
+    border-radius: 1rem;
+    box-shadow: var(--via-sombra-hover);
+}
+
+.navbar-via .dropdown-item {
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+}
+
+.navbar-via .dropdown-item .bi {
+    margin-right: 0.35rem;
+    color: var(--via-destaque);
+}
+
+.navbar-via .dropdown-item:active,
+.navbar-via .dropdown-item.active {
+    background-color: var(--cor-principal);
+    color: #fff;
+}
+
+.navbar-via .dropdown-item:active .bi,
+.navbar-via .dropdown-item.active .bi {
+    color: #fff;
+}
+
+.avatar {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    background-color: var(--via-amarelo);
+    color: var(--via-asfalto);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.avatar-grande {
+    width: 5.5rem;
+    height: 5.5rem;
+    font-size: 2rem;
+}
+
 @media (min-width: 1200px) {
     .navbar-via .navbar-brand {
-        max-width: 16rem;
+        max-width: 15rem;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
     }
+
+    .navbar-via .menu-usuario {
+        max-width: 17rem;
+    }
+}
+
+/* ----- Faixa de pista: asfalto com a linha amarela tracejada ----- */
+
+.faixa-pista {
+    height: 12px;
+    background:
+        repeating-linear-gradient(90deg, var(--via-amarelo) 0 28px, transparent 28px 48px) center / 100% 3px no-repeat,
+        var(--via-asfalto);
+}
+
+/* ----- Cards e peças reaproveitáveis ----- */
+
+.card-via {
+    --bs-card-border-radius: 1rem;
+    border: 0;
+    border-radius: 1rem;
+    background-color: var(--bs-body-bg);
+    box-shadow: var(--via-sombra);
+}
+
+a.card-via,
+.card-via {
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card-via:hover {
+    box-shadow: var(--via-sombra-hover);
+    transform: translateY(-3px);
+}
+
+/* Formulários e tabelas não são clicáveis, então ficam parados */
+.card-via.sem-hover:hover {
+    box-shadow: var(--via-sombra);
+    transform: none;
+}
+
+.card-atalho {
+    border-radius: 1rem;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card-atalho:hover {
+    border-color: var(--via-destaque);
+    box-shadow: var(--via-sombra-hover);
+    transform: translateY(-3px);
+}
+
+.icone-redondo {
+    --cor-icone: var(--via-destaque);
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--cor-icone), transparent 85%);
+    color: var(--cor-icone);
+    font-size: 1.5rem;
+}
+
+.icone-azul { --cor-icone: #0b5ed7; }
+.icone-roxo { --cor-icone: #6f42c1; }
+.icone-laranja { --cor-icone: #b85c00; }
+.icone-perigo { --cor-icone: #c82333; }
+
+[data-bs-theme="dark"] .icone-azul { --cor-icone: #7fb2ff; }
+[data-bs-theme="dark"] .icone-roxo { --cor-icone: #b99bf0; }
+[data-bs-theme="dark"] .icone-laranja { --cor-icone: #ffb067; }
+[data-bs-theme="dark"] .icone-perigo { --cor-icone: #ff8b96; }
+
+.cabecalho-texto {
+    min-width: 0;
+}
+
+.estado-vazio {
+    padding: 3rem 1rem;
+    text-align: center;
+    color: var(--bs-secondary-color);
+}
+
+.estado-vazio > .bi {
+    display: block;
+    margin-bottom: 0.75rem;
+    color: var(--via-destaque);
+    font-size: 4rem;
+    line-height: 1;
 }
 
 .hero-via {
     background-color: var(--cor-principal);
     color: #fff;
 }
+
+/* ----- Tabelas ----- */
+
+.tabela-via {
+    overflow-x: auto;
+}
+
+.tabela-via .table {
+    --bs-table-bg: transparent;
+    margin-bottom: 0;
+}
+
+.tabela-via .table th,
+.tabela-via .table td {
+    padding: 0.75rem 1rem;
+}
+
+.tabela-via .table thead th {
+    background-color: color-mix(in srgb, var(--via-destaque), transparent 88%);
+    white-space: nowrap;
+}
+
+.tabela-via .table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* ----- Botões e cores no modo escuro ----- */
 
 .btn-success {
     --bs-btn-bg: var(--cor-principal);
@@ -40,12 +288,113 @@
     --bs-btn-disabled-border-color: var(--cor-principal);
 }
 
-.card-atalho {
-    transition: transform 0.15s, box-shadow 0.15s;
+.btn-outline-success {
+    --bs-btn-color: var(--via-destaque);
+    --bs-btn-border-color: var(--via-destaque);
+    --bs-btn-hover-bg: var(--cor-principal);
+    --bs-btn-hover-border-color: var(--cor-principal);
+    --bs-btn-active-bg: var(--cor-principal);
+    --bs-btn-active-border-color: var(--cor-principal);
 }
 
-.card-atalho:hover {
-    border-color: var(--cor-principal);
-    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
-    transform: translateY(-2px);
+[data-bs-theme="dark"] .text-success,
+[data-bs-theme="dark"] .link-success {
+    color: var(--via-destaque) !important;
+}
+
+[data-bs-theme="dark"] .text-danger {
+    color: #ff8b96 !important;
+}
+
+[data-bs-theme="dark"] .btn-outline-danger {
+    --bs-btn-color: #ff8b96;
+    --bs-btn-border-color: #ff8b96;
+}
+
+[data-bs-theme="dark"] .btn-outline-secondary {
+    --bs-btn-color: #b6bdc5;
+    --bs-btn-border-color: #7d868f;
+}
+
+/* ----- Toasts, voltar ao topo e rodapé ----- */
+
+.toasts-via {
+    top: 5rem;
+    z-index: 1090;
+}
+
+.voltar-topo {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 1020;
+    width: 3rem;
+    height: 3rem;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--via-amarelo);
+    color: var(--via-asfalto);
+    font-size: 1.25rem;
+    box-shadow: var(--via-sombra-hover);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s, visibility 0.2s, transform 0.2s;
+}
+
+.voltar-topo.visivel {
+    opacity: 1;
+    visibility: visible;
+}
+
+.voltar-topo:hover {
+    transform: translateY(-3px);
+}
+
+.rodape-via {
+    background-color: var(--via-asfalto);
+    color: #e3e6ea;
+}
+
+.rodape-via a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.rodape-via a:hover {
+    color: var(--via-amarelo);
+    text-decoration: underline;
+}
+
+.rodape-texto {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ----- Animação ao rolar (a classe tem-revelar só entra quando o JavaScript roda) ----- */
+
+@media (prefers-reduced-motion: no-preference) {
+    .tem-revelar .revelar:not(.visivel) {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    .tem-revelar .revelar.entrando {
+        transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .card-via:hover,
+    .card-atalho:hover,
+    .voltar-topo:hover {
+        transform: none;
+    }
 }
