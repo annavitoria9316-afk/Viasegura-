@@ -133,4 +133,15 @@ class ConteudoController extends Controller
 
         return $conteudo;
     }
+
+    public function delete(int $id): void
+    {
+        $this->requireInstrutor();
+        $this->checkCsrf();
+        $this->buscar($id);
+
+        Conteudo::delete($id);
+        $this->flash('success', 'Conteúdo excluído com sucesso.');
+        $this->redirect('conteudo/index');
+    }
 }

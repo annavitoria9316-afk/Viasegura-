@@ -75,6 +75,7 @@ $tipos = ConteudoValidator::TIPOS;
                         <td><?= formatar_data($c['publicado_em']) ?></td>
                         <td class="text-end text-nowrap">
                             <a href="<?= url('conteudo/edit/' . $c['id']) ?>" class="btn btn-sm btn-outline-success" title="Editar"><i class="bi bi-pencil"></i></a>
+                            <form method="post" action="<?= url('conteudo/delete/' . $c['id']) ?>" class="d-inline" onsubmit="return confirm('Confirma a exclusão?')"><?= csrf_field() ?><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
                         </td>
                     </tr>
                 <?php endforeach; ?>
