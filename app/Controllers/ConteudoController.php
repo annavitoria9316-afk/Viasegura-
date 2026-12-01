@@ -40,7 +40,12 @@ class ConteudoController extends Controller
     public function create(): void
     {
         $this->requireInstrutor();
-        $this->formulario('conteudos/create', 'Novo conteúdo');
+
+        // Atalho ?tipo=dica: o formulário abre com o tipo escolhido (tipo inválido é ignorado)
+        $tipo = $this->filtros()['tipo'];
+        $titulos = ['videoaula' => 'Nova videoaula', 'dica' => 'Nova dica', 'artigo' => 'Novo artigo'];
+
+        $this->formulario('conteudos/create', $titulos[$tipo] ?? 'Novo conteúdo', ['old' => ['tipo' => $tipo]]);
     }
 
     // Cadastra o conteúdo com o usuário logado como autor (RF007)

@@ -24,6 +24,7 @@ if ($usuario === null) {
 } else {
     $links = [
         'conteudo/index'         => ['Conteúdos', 'journal-text'],
+        'trilha/estudar'         => ['Trilhas', 'signpost-split'],
         'formulario/disponiveis' => ['Formulários', 'ui-checks'],
         'simulado/novo'          => ['Novo simulado', 'pencil-square'],
     ];

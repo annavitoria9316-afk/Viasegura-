@@ -6,6 +6,7 @@ $media = $totais['media'] === null ? '—' : number_format((float) $totais['medi
 $cards = [
     ['people', 'Usuários', $totais['alunos'] + $totais['instrutores'], "{$totais['alunos']} aluno(s) e {$totais['instrutores']} instrutor(es)"],
     ['journal-text', 'Conteúdos', $totais['publicados'] + $totais['rascunhos'], "{$totais['publicados']} publicado(s) e {$totais['rascunhos']} rascunho(s)"],
+    ['signpost-split', 'Trilhas', $totais['trilhas'], 'publicada(s) para os alunos'],
     ['patch-question', 'Questões', $totais['questoes'], 'no banco de questões'],
     ['pencil-square', 'Simulados feitos', $totais['simulados'], "Nota média geral: $media"],
 ];
@@ -14,7 +15,7 @@ $cards = [
 
 <div class="row g-3 mb-4">
     <?php foreach ($cards as [$icone, $titulo, $numero, $detalhe]): ?>
-        <div class="col-6 col-xl-3">
+        <div class="col-6 col-md-4 col-xl">
             <div class="card h-100">
                 <div class="card-body">
                     <i class="bi bi-<?= $icone ?> fs-2 text-success"></i>

@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Config\Database;
 use PDO;
+use PDOException;
 
 // Consultas só de leitura, usadas nas telas do painel
 class Painel
@@ -13,7 +14,7 @@ class Painel
     // Números gerais do sistema (RF015)
     public static function totais(): array
     {
-        return Database::connect()
+        $totais = Database::connect()
             ->query(
                 "SELECT (SELECT COUNT(*) FROM usuarios WHERE perfil = 'aluno') AS alunos,
                         (SELECT COUNT(*) FROM usuarios WHERE perfil = 'instrutor') AS instrutores,
@@ -24,6 +25,19 @@ class Painel
                         (SELECT AVG(nota) FROM simulados) AS media"
             )
             ->fetch();
+
+        return $totais + ['trilhas' => self::totalTrilhas()];
+    }
+
+    private static function totalTrilhas(): int
+    {
+        try {
+            return (int) Database::connect()
+                ->query('SELECT COUNT(*) FROM trilhas WHERE publicada = 1')
+                ->fetchColumn();
+        } catch (PDOException) {
+            return 0; // a tabela ainda não foi importada
+        }
     }
 
     // Os simulados mais recentes (tema NULL = todos os temas)

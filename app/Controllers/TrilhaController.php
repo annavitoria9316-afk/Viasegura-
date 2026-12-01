@@ -192,6 +192,57 @@ class TrilhaController extends Controller
         return $aula;
     }
 
+    // ----- Estudar (aluno e instrutor) -----
+
+    public function estudar(): void
+    {
+        $this->requireLogin();
+
+        $this->render('trilhas/estudar', [
+            'title'   => 'Trilhas',
+            'trilhas' => Trilha::publicadasComProgresso($this->usuarioId()),
+        ]);
+    }
+
+    public function ver(int $id): void
+    {
+        $this->requireLogin();
+        $trilha = Trilha::find($id);
+
+        // Para o aluno, trilha não publicada é como se não existisse
+        if ($trilha === null || (!$trilha['publicada'] && !is_instrutor())) {
+            $this->naoEncontrada();
+        }
+
+        $aulas = TrilhaAula::daTrilha($id, true, $this->usuarioId());
+
+        $this->render('trilhas/ver', [
+            'title'      => $trilha['titulo'],
+            'trilha'     => $trilha,
+            'aulas'      => $aulas,
+            'concluidas' => array_sum(array_column($aulas, 'concluida')),
+        ]);
+    }
+
+    // Marca ou desmarca a aula como concluída
+    public function concluir(int $aulaId): void
+    {
+        $this->requireLogin();
+        $this->checkCsrf();
+        $aula = TrilhaAula::find($aulaId);
+
+        if (
+            $aula === null || $aula['situacao'] !== 'publicado'
+            || (!$aula['publicada'] && !is_instrutor())
+        ) {
+            $this->naoEncontrada();
+        }
+
+        $concluida = TrilhaAula::alternarConclusao($this->usuarioId(), $aulaId);
+        $this->flash('success', $concluida ? 'Aula concluída!' : 'Aula desmarcada.');
+        $this->redirect('trilha/ver/' . $aula['trilha_id']);
+    }
+
     private function naoEncontrada(): never
     {
         http_response_code(404);
