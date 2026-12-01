@@ -25,17 +25,21 @@
                 <th>Enunciado</th>
                 <th>Tema</th>
                 <th class="text-center">Correta</th>
+                <th class="text-end">Ações</th>
             </tr>
         </thead>
         <tbody>
             <?php if (!$questoes): ?>
-                <tr><td colspan="3" class="text-center text-secondary py-4">Nenhuma questão encontrada.</td></tr>
+                <tr><td colspan="4" class="text-center text-secondary py-4">Nenhuma questão encontrada.</td></tr>
             <?php endif; ?>
             <?php foreach ($questoes as $q): ?>
                 <tr>
                     <td><?= e(mb_strimwidth($q['enunciado'], 0, 90, '...')) ?></td>
                     <td class="text-nowrap"><?= e($q['tema']) ?></td>
                     <td class="text-center"><span class="badge text-bg-success"><?= e($q['correta']) ?></span></td>
+                    <td class="text-end text-nowrap">
+                        <a href="<?= url('questao/edit/' . $q['id']) ?>" class="btn btn-sm btn-outline-success" title="Editar"><i class="bi bi-pencil"></i></a>
+                    </td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

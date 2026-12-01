@@ -67,4 +67,55 @@ class QuestaoController extends Controller
 
         return $errors;
     }
+
+    public function edit(int $id): void
+    {
+        $this->requireInstrutor();
+        $questao = $this->buscar($id);
+
+        $this->render('questoes/edit', [
+            'title'   => 'Editar questão',
+            'questao' => $questao,
+            'temas'   => Tema::all(),
+            'old'     => $questao,
+        ]);
+    }
+
+    public function update(int $id): void
+    {
+        $this->requireInstrutor();
+        $this->checkCsrf();
+        $questao = $this->buscar($id);
+
+        $dados = QuestaoValidator::normalizar($_POST);
+        $errors = $this->validar($dados);
+
+        if ($errors) {
+            $this->render('questoes/edit', [
+                'title'   => 'Editar questão',
+                'questao' => $questao,
+                'temas'   => Tema::all(),
+                'errors'  => $errors,
+                'old'     => $dados,
+            ]);
+            return;
+        }
+
+        Questao::update($id, $dados);
+        $this->flash('success', 'Questão atualizada com sucesso.');
+        $this->redirect('questao/index');
+    }
+
+    // Busca a questão ou volta para a lista com aviso
+    private function buscar(int $id): array
+    {
+        $questao = Questao::find($id);
+
+        if ($questao === null) {
+            $this->flash('danger', 'Questão não encontrada.');
+            $this->redirect('questao/index');
+        }
+
+        return $questao;
+    }
 }
