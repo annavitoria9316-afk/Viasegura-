@@ -1,0 +1,19 @@
+/* Identidade visual do Via Segura+: verde e amarelo do trânsito */
+:root {
+    --via-verde: #0b6e4f;
+    --via-amarelo: #ffc72c;
+}
+
+.navbar-via {
+    background-color: var(--via-verde);
+    border-bottom: 4px solid var(--via-amarelo);
+}
+
+.hero-via {
+    background-color: var(--via-verde);
+    color: #fff;
+}
+
+.card-atalho:hover {
+    border-color: var(--via-verde);
+}

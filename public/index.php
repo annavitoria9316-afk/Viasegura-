@@ -35,7 +35,13 @@ require $raiz . '/app/helpers.php';
 function pagina_404(string $raiz): never
 {
     http_response_code(404);
+    $title = 'Página não encontrada';
+
+    ob_start();
     require $raiz . '/app/Views/errors/404.php';
+    $content = ob_get_clean();
+
+    require $raiz . '/app/Views/layouts/main.php';
     exit;
 }
 
