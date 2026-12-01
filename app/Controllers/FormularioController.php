@@ -8,6 +8,7 @@ use App\Models\Formulario;
 use App\Models\FormularioCampo;
 use App\Models\FormularioResposta;
 use App\Validators\FormularioValidator;
+use App\Validators\RespostaFormularioValidator;
 
 class FormularioController extends Controller
 {
@@ -170,6 +171,35 @@ class FormularioController extends Controller
     private function avisarRespondido(): void
     {
         $this->flash('warning', 'Você já respondeu este formulário.');
+        $this->redirect('formulario/disponiveis');
+    }
+
+    public function enviar(int $id): void
+    {
+        $this->requireLogin();
+        $this->checkCsrf();
+        $formulario = $this->buscarAberto($id);
+
+        $campos = FormularioCampo::doFormulario($id);
+        $respostas = RespostaFormularioValidator::normalizar($campos, $_POST['respostas'] ?? []);
+        $errors = (new RespostaFormularioValidator())->validate($campos, $respostas);
+
+        if ($errors) {
+            $this->render('formularios/responder', [
+                'title'      => $formulario['titulo'],
+                'formulario' => $formulario,
+                'campos'     => $campos,
+                'respostas'  => $respostas,
+                'errors'     => $errors,
+            ]);
+            return;
+        }
+
+        if (!FormularioResposta::salvar($id, $this->usuarioId(), $respostas)) {
+            $this->avisarRespondido();
+        }
+
+        $this->flash('success', 'Respostas enviadas. Obrigado por participar!');
         $this->redirect('formulario/disponiveis');
     }
 }
