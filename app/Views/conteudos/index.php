@@ -48,7 +48,7 @@ $tipos = ConteudoValidator::TIPOS;
 
 <?php if (!$conteudos): ?>
     <p class="text-center text-secondary py-4">Nenhum conteúdo encontrado.</p>
-<?php else: ?>
+<?php elseif (is_instrutor()): ?>
     <div class="table-responsive">
         <table class="table table-hover align-middle">
             <thead>
@@ -81,5 +81,23 @@ $tipos = ConteudoValidator::TIPOS;
                 <?php endforeach; ?>
             </tbody>
         </table>
+    </div>
+<?php else: ?>
+    <div class="row g-3">
+        <?php foreach ($conteudos as $c): ?>
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <div class="mb-2">
+                            <span class="badge text-bg-warning"><?= e($tipos[$c['tipo']]) ?></span>
+                            <span class="small text-secondary"><?= e($c['tema_nome']) ?></span>
+                        </div>
+                        <h2 class="h5 text-break"><?= e($c['titulo']) ?></h2>
+                        <p class="text-secondary text-break"><?= e(mb_strimwidth($c['texto'] ?? '', 0, 120, '...')) ?></p>
+                        <a href="<?= url('conteudo/show/' . $c['id']) ?>" class="btn btn-success mt-auto"><i class="bi bi-book"></i> Estudar</a>
+                    </div>
+                </div>
+            </div>
+        <?php endforeach; ?>
     </div>
 <?php endif; ?>

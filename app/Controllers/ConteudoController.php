@@ -13,11 +13,12 @@ class ConteudoController extends Controller
     // Lista com filtros (RF008): ?tema=1&tipo=dica&q=texto&situacao=rascunho
     public function index(): void
     {
-        $this->requireInstrutor();
+        $this->requireLogin();
 
+        // RN006: quem não é instrutor só vê os publicados
         $this->render('conteudos/index', [
             'title'     => 'Conteúdos',
-            'conteudos' => Conteudo::listar($this->filtros(), false),
+            'conteudos' => Conteudo::listar($this->filtros(), !is_instrutor()),
             'filtros'   => $this->filtros(),
             'temas'     => Tema::all(),
         ]);
