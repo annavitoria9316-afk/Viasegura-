@@ -16,7 +16,7 @@ class UsuarioValidator
             $valor = $input[$campo] ?? '';
             $dados[$campo] = is_string($valor) ? $valor : '';
             if (!str_starts_with($campo, 'senha')) {
-                $dados[$campo] = trim($dados[$campo]); // a senha fica como foi digitada
+                $dados[$campo] = trim(mb_scrub($dados[$campo])); // a senha fica como foi digitada
             }
         }
         $dados['email'] = mb_strtolower($dados['email']);
