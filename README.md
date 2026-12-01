@@ -98,4 +98,4 @@ Para usar o Apache, coloque a pasta do projeto em `htdocs` (ou `/var/www/html`),
 | Controller | Nome + sufixo Controller                     | `UsuarioController`           |
 | URL        | /controller/método/parâmetros                | `/usuario/edit/3`             |
 | View       | Pasta por recurso, arquivo por ação          | `app/Views/usuarios/index.php` |
-| Commits    | Tipo + descrição clara                       | `feat: adiciona cadastro de usuários` |
+| Commits    | Descrição simples, em minúsculo e sem prefixo | `cadastro de usuários` |
