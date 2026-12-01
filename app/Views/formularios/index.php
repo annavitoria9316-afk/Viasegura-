@@ -25,6 +25,7 @@
                     <td class="text-center"><?= (int) $f['total_respostas'] ?></td>
                     <td><span class="badge text-bg-<?= $f['ativo'] ? 'success' : 'secondary' ?>"><?= $f['ativo'] ? 'Ativo' : 'Inativo' ?></span></td>
                     <td class="text-end text-nowrap">
+                        <a href="<?= url('formulario/respostas/' . $f['id']) ?>" class="btn btn-sm btn-outline-secondary" title="Respostas"><i class="bi bi-bar-chart"></i></a>
                         <a href="<?= url('formulario/edit/' . $f['id']) ?>" class="btn btn-sm btn-outline-success" title="Editar"><i class="bi bi-pencil"></i></a>
                         <form method="post" action="<?= url('formulario/delete/' . $f['id']) ?>" class="d-inline" onsubmit="return confirm('Confirma a exclusão?')"><?= csrf_field() ?><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
                     </td>

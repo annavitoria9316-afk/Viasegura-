@@ -57,4 +57,31 @@ class FormularioResposta
 
         return true;
     }
+
+    // Respostas em formato de tabela: uma linha por resposta, com valores[id do campo]
+    public static function doFormulario(int $formularioId): array
+    {
+        $stmt = Database::connect()->prepare(
+            "SELECT r.id, r.enviado_em, CONCAT(u.nome, ' ', u.sobrenome) AS nome, i.campo_id, i.valor
+             FROM formulario_respostas r
+             JOIN usuarios u ON u.id = r.usuario_id
+             LEFT JOIN formulario_respostas_itens i ON i.resposta_id = r.id
+             WHERE r.formulario_id = ?
+             ORDER BY r.enviado_em DESC, r.id DESC"
+        );
+        $stmt->execute([$formularioId]);
+
+        // A consulta traz uma linha por item; aqui elas são juntadas por resposta
+        $tabela = [];
+        foreach ($stmt->fetchAll() as $item) {
+            $tabela[$item['id']] ??= [
+                'nome'       => $item['nome'],
+                'enviado_em' => $item['enviado_em'],
+                'valores'    => [],
+            ];
+            $tabela[$item['id']]['valores'][$item['campo_id']] = $item['valor'];
+        }
+
+        return array_values($tabela);
+    }
 }

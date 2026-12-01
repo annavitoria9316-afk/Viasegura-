@@ -202,4 +202,69 @@ class FormularioController extends Controller
         $this->flash('success', 'Respostas enviadas. Obrigado por participar!');
         $this->redirect('formulario/disponiveis');
     }
+
+    // ----- Respostas (só instrutor) -----
+
+    public function respostas(int $id): void
+    {
+        $this->requireInstrutor();
+        $formulario = $this->buscar($id);
+        $campos = FormularioCampo::doFormulario($id);
+        $respostas = FormularioResposta::doFormulario($id);
+
+        $this->render('formularios/respostas', [
+            'title'      => 'Respostas',
+            'formulario' => $formulario,
+            'campos'     => $campos,
+            'respostas'  => array_map(fn (array $r): array => $this->formatar($campos, $r), $respostas),
+            'resumo'     => $this->resumir($campos, $respostas),
+        ]);
+    }
+
+    // Deixa os valores de uma resposta prontos para ler, na ordem dos campos
+    private function formatar(array $campos, array $resposta): array
+    {
+        $resposta['celulas'] = [];
+
+        foreach ($campos as $campo) {
+            $valor = $resposta['valores'][$campo['id']] ?? '';
+            $resposta['celulas'][] = match ($campo['tipo']) {
+                'data'     => formatar_data($valor),
+                'multipla' => str_replace(';', ', ', $valor),
+                default    => $valor,
+            };
+        }
+
+        return $resposta;
+    }
+
+    // Conta quantas vezes cada opção foi escolhida nos campos de seleção e sim/não
+    private function resumir(array $campos, array $respostas): array
+    {
+        $resumo = [];
+
+        foreach ($campos as $campo) {
+            if (!in_array($campo['tipo'], ['selecao', 'sim_nao'], true)) {
+                continue;
+            }
+
+            $opcoes = $campo['tipo'] === 'sim_nao' ? ['Sim', 'Não'] : $campo['lista'];
+            $valores = array_map(fn (array $r): ?string => $r['valores'][$campo['id']] ?? null, $respostas);
+            $total = count(array_filter($valores, fn (?string $valor): bool => $valor !== null));
+            $itens = [];
+
+            foreach ($opcoes as $opcao) {
+                $quantidade = count(array_keys($valores, $opcao, true));
+                $itens[] = [
+                    'opcao'       => $opcao,
+                    'quantidade'  => $quantidade,
+                    'porcentagem' => $total > 0 ? (int) round($quantidade / $total * 100) : 0,
+                ];
+            }
+
+            $resumo[] = ['rotulo' => $campo['rotulo'], 'total' => $total, 'itens' => $itens];
+        }
+
+        return $resumo;
+    }
 }
