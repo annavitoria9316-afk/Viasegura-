@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Questões</h1>
+</div>
+
+<form method="get" action="<?= url('questao/index') ?>" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <select name="tema" class="form-select" aria-label="Tema">
+            <option value="">Todos os temas</option>
+            <?php foreach ($temas as $t): ?>
+                <option value="<?= (int) $t['id'] ?>" <?= (int) $t['id'] === $temaId ? 'selected' : '' ?>><?= e($t['nome']) ?></option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <div class="col-md-6">
+        <button class="btn btn-outline-success"><i class="bi bi-funnel"></i> Filtrar</button>
+        <a href="<?= url('questao/index') ?>" class="btn btn-outline-secondary">Limpar</a>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Enunciado</th>
+                <th>Tema</th>
+                <th class="text-center">Correta</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php if (!$questoes): ?>
+                <tr><td colspan="3" class="text-center text-secondary py-4">Nenhuma questão encontrada.</td></tr>
+            <?php endif; ?>
+            <?php foreach ($questoes as $q): ?>
+                <tr>
+                    <td><?= e(mb_strimwidth($q['enunciado'], 0, 90, '...')) ?></td>
+                    <td class="text-nowrap"><?= e($q['tema']) ?></td>
+                    <td class="text-center"><span class="badge text-bg-success"><?= e($q['correta']) ?></span></td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+</div>
