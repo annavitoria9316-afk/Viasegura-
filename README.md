@@ -109,6 +109,7 @@ EXIT;
 | 3º | `seed_questoes.sql` | Adiciona 40 questões |
 | 4º | `formularios.sql` | Cria as tabelas dos formulários e um formulário de exemplo |
 | 5º | `admin_site.sql` | Cria as configurações do site e os avisos |
+| 6º | `trilhas.sql` | Cria as trilhas de aulas e duas trilhas de exemplo |
 
 Para recomeçar do zero depois, apague o banco antes de importar tudo de novo (todos os dados somem):
 `DROP DATABASE via_segura_db;`
@@ -121,6 +122,7 @@ mysql -u ctb -p --default-character-set=utf8mb4 < database/seed_conteudos.sql
 mysql -u ctb -p --default-character-set=utf8mb4 < database/seed_questoes.sql
 mysql -u ctb -p --default-character-set=utf8mb4 < database/formularios.sql
 mysql -u ctb -p --default-character-set=utf8mb4 < database/admin_site.sql
+mysql -u ctb -p --default-character-set=utf8mb4 < database/trilhas.sql
 ```
 
 **Windows** (se o root não tiver senha, aperte Enter quando ela for pedida):
@@ -131,6 +133,7 @@ mysql -u ctb -p --default-character-set=utf8mb4 < database/seed_conteudos.sql
 mysql -u ctb -p --default-character-set=utf8mb4 < database/seed_questoes.sql
 mysql -u ctb -p --default-character-set=utf8mb4 < database/formularios.sql
 mysql -u ctb -p --default-character-set=utf8mb4 < database/admin_site.sql
+mysql -u ctb -p --default-character-set=utf8mb4 < database/trilhas.sql
 ```
 
 ### 5. Configure a conexão

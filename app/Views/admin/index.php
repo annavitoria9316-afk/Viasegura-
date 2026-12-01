@@ -14,6 +14,8 @@ $grupos = [
         ['conteudo/create?tipo=dica', 'lightbulb', 'Nova dica', 'Escreva uma dica rápida de trânsito.'],
         ['conteudo/create?tipo=artigo', 'file-earmark-text', 'Novo artigo', 'Escreva um texto completo sobre um assunto.'],
         ['tema/index', 'tags', 'Temas', 'Organize os temas de estudo.'],
+        ['trilha/index', 'signpost-split', 'Trilhas de aulas', 'Monte sequências de aulas para os alunos.'],
+        ['trilha/create', 'plus-lg', 'Nova trilha', 'Crie uma trilha e escolha as aulas.'],
     ],
     'Avaliação' => [
         ['questao/index', 'patch-question', 'Questões', 'Gerencie o banco de questões.'],
