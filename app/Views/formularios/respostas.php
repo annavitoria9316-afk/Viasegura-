@@ -4,6 +4,7 @@
         <p class="text-secondary mb-0">Total de respostas: <strong><?= count($respostas) ?></strong></p>
     </div>
     <div>
+        <a href="<?= url('formulario/exportar/' . $formulario['id']) ?>" class="btn btn-success"><i class="bi bi-download"></i> Baixar CSV</a>
         <a href="<?= url('formulario/index') ?>" class="btn btn-outline-secondary">Voltar</a>
     </div>
 </div>

@@ -267,4 +267,39 @@ class FormularioController extends Controller
 
         return $resumo;
     }
+
+    // Baixa as respostas em CSV
+    public function exportar(int $id): void
+    {
+        $this->requireInstrutor();
+        $this->buscar($id);
+        $campos = FormularioCampo::doFormulario($id);
+
+        header('Content-Type: text/csv; charset=UTF-8');
+        header('Content-Disposition: attachment; filename="respostas-formulario-' . $id . '.csv"');
+
+        $saida = fopen('php://output', 'w');
+        fwrite($saida, "\xEF\xBB\xBF"); // BOM: faz o Excel ler os acentos certos
+        $this->linhaCsv($saida, ['Nome', 'Data', ...array_column($campos, 'rotulo')]);
+
+        foreach (FormularioResposta::doFormulario($id) as $resposta) {
+            $resposta = $this->formatar($campos, $resposta);
+            $data = formatar_data($resposta['enviado_em'], true);
+            $this->linhaCsv($saida, [$resposta['nome'], $data, ...$resposta['celulas']]);
+        }
+
+        fclose($saida);
+        exit;
+    }
+
+    // O Excel executa células que começam com = + - @ como fórmula; o apóstrofo evita isso
+    private function linhaCsv($saida, array $celulas): void
+    {
+        foreach ($celulas as $i => $celula) {
+            $numero = preg_match('/^-?\d+([.,]\d+)?$/D', $celula);
+            $celulas[$i] = !$numero && preg_match('/^[=+\-@\t\r]/', $celula) ? "'" . $celula : $celula;
+        }
+
+        fputcsv($saida, $celulas, ';', '"', '');
+    }
 }
