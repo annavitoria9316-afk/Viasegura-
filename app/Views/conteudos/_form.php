@@ -48,6 +48,7 @@
         <textarea name="texto" id="texto" rows="10"
                   class="form-control<?= campo_invalido($errors, 'texto') ?>"><?= old($old, 'texto') ?></textarea>
         <?= erro_campo($errors, 'texto') ?>
+        <div class="form-text">Use <code>## </code> para subtítulo, <code>**texto**</code> para destacar, <code>&gt; </code> para caixa de atenção e <code>- </code> para lista.</div>
     </div>
 </div>
 <div class="mt-4">

@@ -84,7 +84,10 @@ $tipos = ConteudoValidator::TIPOS;
     </div>
 <?php else: ?>
     <div class="row g-3">
-        <?php foreach ($conteudos as $c): ?>
+        <?php foreach ($conteudos as $c):
+            // O resumo não mostra as marcações do texto
+            $resumo = trim(preg_replace(['/\*\*|^(?:##|>|-) /mu', '/\s+/u'], ['', ' '], $c['texto'] ?? ''));
+        ?>
             <div class="col-md-6 col-lg-4">
                 <div class="card h-100">
                     <div class="card-body d-flex flex-column">
@@ -93,7 +96,7 @@ $tipos = ConteudoValidator::TIPOS;
                             <span class="small text-secondary"><?= e($c['tema_nome']) ?></span>
                         </div>
                         <h2 class="h5 text-break"><?= e($c['titulo']) ?></h2>
-                        <p class="text-secondary text-break"><?= e(mb_strimwidth($c['texto'] ?? '', 0, 120, '...')) ?></p>
+                        <p class="text-secondary text-break"><?= e(mb_strimwidth($resumo, 0, 120, '...')) ?></p>
                         <a href="<?= url('conteudo/show/' . $c['id']) ?>" class="btn btn-success mt-auto"><i class="bi bi-book"></i> Estudar</a>
                     </div>
                 </div>

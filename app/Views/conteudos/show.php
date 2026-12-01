@@ -24,7 +24,9 @@
             </div>
         <?php endif; ?>
 
-        <div class="text-break mb-4"><?= nl2br(e($conteudo['texto'])) ?></div>
+        <div class="conteudo-texto text-break mb-4">
+            <?php $texto = $conteudo['texto']; require __DIR__ . '/_texto.php'; ?>
+        </div>
 
         <a href="<?= url('simulado/novo') ?>" class="btn btn-success"><i class="bi bi-pencil-square"></i> Fazer simulado deste tema</a>
         <a href="<?= url('conteudo/index') ?>" class="btn btn-outline-secondary">Voltar</a>
