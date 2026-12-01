@@ -20,4 +20,16 @@ class PainelController extends Controller
             'simulados' => Painel::ultimosSimulados(),
         ]);
     }
+
+    // Desempenho dos alunos (RF014)
+    public function desempenho(): void
+    {
+        $this->requireInstrutor();
+
+        $this->render('painel/desempenho', [
+            'title'  => 'Desempenho',
+            'alunos' => Painel::desempenhoPorAluno(),
+            'temas'  => Painel::desempenhoPorTema(),
+        ]);
+    }
 }
