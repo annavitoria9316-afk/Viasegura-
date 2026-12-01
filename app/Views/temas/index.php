@@ -1,5 +1,6 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">Temas</h1>
+    <a href="<?= url('tema/create') ?>" class="btn btn-success"><i class="bi bi-plus-lg"></i> Novo tema</a>
 </div>
 
 <div class="table-responsive">

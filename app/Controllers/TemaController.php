@@ -15,4 +15,40 @@ class TemaController extends Controller
         $this->requireInstrutor();
         $this->render('temas/index', ['title' => 'Temas', 'temas' => Tema::allComContagem()]);
     }
+
+    public function create(): void
+    {
+        $this->requireInstrutor();
+        $this->render('temas/create', ['title' => 'Novo tema']);
+    }
+
+    public function store(): void
+    {
+        $this->requireInstrutor();
+        $this->checkCsrf();
+
+        $dados = TemaValidator::normalizar($_POST);
+        $errors = $this->validar($dados);
+
+        if ($errors) {
+            $this->render('temas/create', ['title' => 'Novo tema', 'errors' => $errors, 'old' => $dados]);
+            return;
+        }
+
+        Tema::create($dados);
+        $this->flash('success', 'Tema cadastrado com sucesso.');
+        $this->redirect('tema/index');
+    }
+
+    // Validação do formulário + nome único (consulta o banco)
+    private function validar(array $dados, ?int $id = null): array
+    {
+        $errors = (new TemaValidator())->validate($dados);
+
+        if (!isset($errors['nome']) && Tema::nomeExists($dados['nome'], $id)) {
+            $errors['nome'] = 'Já existe um tema com este nome.';
+        }
+
+        return $errors;
+    }
 }
