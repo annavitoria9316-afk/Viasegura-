@@ -1,0 +1,29 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Temas</h1>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Descrição</th>
+                <th class="text-center">Conteúdos</th>
+                <th class="text-center">Questões</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php if (!$temas): ?>
+                <tr><td colspan="4" class="text-center text-secondary py-4">Nenhum tema cadastrado.</td></tr>
+            <?php endif; ?>
+            <?php foreach ($temas as $t): ?>
+                <tr>
+                    <td class="fw-semibold"><?= e($t['nome']) ?></td>
+                    <td class="text-secondary"><?= e($t['descricao']) ?></td>
+                    <td class="text-center"><?= (int) $t['total_conteudos'] ?></td>
+                    <td class="text-center"><?= (int) $t['total_questoes'] ?></td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+</div>
