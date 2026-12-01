@@ -123,4 +123,15 @@ class FormularioController extends Controller
 
         return $formulario;
     }
+
+    // ----- Responder (aluno e instrutor) -----
+
+    public function disponiveis(): void
+    {
+        $this->requireLogin();
+        $this->render('formularios/disponiveis', [
+            'title'       => 'Formulários',
+            'formularios' => Formulario::ativos($this->usuarioId()),
+        ]);
+    }
 }
