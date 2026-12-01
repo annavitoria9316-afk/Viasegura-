@@ -39,6 +39,7 @@
                     <td class="text-center"><span class="badge text-bg-success"><?= e($q['correta']) ?></span></td>
                     <td class="text-end text-nowrap">
                         <a href="<?= url('questao/edit/' . $q['id']) ?>" class="btn btn-sm btn-outline-success" title="Editar"><i class="bi bi-pencil"></i></a>
+                        <form method="post" action="<?= url('questao/delete/' . $q['id']) ?>" class="d-inline" onsubmit="return confirm('Confirma a exclusão?')"><?= csrf_field() ?><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
                     </td>
                 </tr>
             <?php endforeach; ?>

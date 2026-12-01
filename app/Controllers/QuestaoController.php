@@ -118,4 +118,15 @@ class QuestaoController extends Controller
 
         return $questao;
     }
+
+    public function delete(int $id): void
+    {
+        $this->requireInstrutor();
+        $this->checkCsrf();
+        $this->buscar($id);
+
+        Questao::delete($id);
+        $this->flash('success', 'Questão excluída com sucesso.');
+        $this->redirect('questao/index');
+    }
 }
