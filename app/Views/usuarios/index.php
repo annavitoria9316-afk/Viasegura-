@@ -29,6 +29,7 @@
                 <th>CPF</th>
                 <th>Nascimento</th>
                 <th>Perfil</th>
+                <th class="text-end">Ações</th>
             </tr>
         </thead>
         <tbody>
@@ -45,6 +46,9 @@
                         <span class="badge text-bg-<?= $u['perfil'] === 'instrutor' ? 'warning' : 'success' ?>">
                             <?= $u['perfil'] === 'instrutor' ? 'Instrutor' : 'Aluno' ?>
                         </span>
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <a href="<?= url('usuario/edit/' . $u['id']) ?>" class="btn btn-sm btn-outline-success" title="Editar"><i class="bi bi-pencil"></i></a>
                     </td>
                 </tr>
             <?php endforeach; ?>
