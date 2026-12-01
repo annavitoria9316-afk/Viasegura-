@@ -89,6 +89,7 @@ $card = function (string $n, array $campo) use ($errors, $travado): void {
 <?php if (!$travado): ?>
     <template id="modelo-campo"><?php $card('__N__', []); ?></template>
     <button type="button" id="adicionar-campo" class="btn btn-outline-success"><i class="bi bi-plus-lg"></i> Adicionar campo</button>
+    <script src="<?= asset('js/formularios.js') ?>"></script>
 <?php endif; ?>
 
 <div class="mt-4">
