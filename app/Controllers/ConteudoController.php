@@ -87,4 +87,50 @@ class ConteudoController extends Controller
     {
         return $situacao === 'publicado' ? ($dataAtual ?? date('Y-m-d H:i:s')) : null;
     }
+
+    public function edit(int $id): void
+    {
+        $this->requireInstrutor();
+        $conteudo = $this->buscar($id);
+
+        $this->formulario('conteudos/edit', 'Editar conteúdo', ['conteudo' => $conteudo, 'old' => $conteudo]);
+    }
+
+    public function update(int $id): void
+    {
+        $this->requireInstrutor();
+        $this->checkCsrf();
+        $conteudo = $this->buscar($id);
+
+        $dados = ConteudoValidator::normalizar($_POST);
+        $errors = $this->validar($dados);
+
+        if ($errors) {
+            $this->formulario('conteudos/edit', 'Editar conteúdo', [
+                'conteudo' => $conteudo,
+                'errors'   => $errors,
+                'old'      => $dados,
+            ]);
+            return;
+        }
+
+        $dados['publicado_em'] = $this->dataPublicacao($dados['situacao'], $conteudo['publicado_em']);
+
+        Conteudo::update($id, $dados);
+        $this->flash('success', 'Conteúdo atualizado com sucesso.');
+        $this->redirect('conteudo/index');
+    }
+
+    // Busca o conteúdo ou volta para a lista com aviso
+    private function buscar(int $id): array
+    {
+        $conteudo = Conteudo::find($id);
+
+        if ($conteudo === null) {
+            $this->flash('danger', 'Conteúdo não encontrado.');
+            $this->redirect('conteudo/index');
+        }
+
+        return $conteudo;
+    }
 }

@@ -58,6 +58,7 @@ $tipos = ConteudoValidator::TIPOS;
                     <th>Tipo</th>
                     <th>Situação</th>
                     <th>Publicado em</th>
+                    <th class="text-end">Ações</th>
                 </tr>
             </thead>
             <tbody>
@@ -72,6 +73,9 @@ $tipos = ConteudoValidator::TIPOS;
                             </span>
                         </td>
                         <td><?= formatar_data($c['publicado_em']) ?></td>
+                        <td class="text-end text-nowrap">
+                            <a href="<?= url('conteudo/edit/' . $c['id']) ?>" class="btn btn-sm btn-outline-success" title="Editar"><i class="bi bi-pencil"></i></a>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
