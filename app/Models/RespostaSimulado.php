@@ -23,4 +23,18 @@ class RespostaSimulado
             (int) $dados['acertou'],
         ]);
     }
+
+    // Respostas de um simulado com os dados de cada questão
+    public static function doSimulado(int $simuladoId): array
+    {
+        $stmt = Database::connect()->prepare(
+            'SELECT r.questao_id, r.resposta_marcada, r.acertou, q.enunciado, q.alternativa_a,
+                    q.alternativa_b, q.alternativa_c, q.alternativa_d, q.correta, q.explicacao
+             FROM respostas_simulado r JOIN questoes q ON q.id = r.questao_id
+             WHERE r.simulado_id = ? ORDER BY r.id'
+        );
+        $stmt->execute([$simuladoId]);
+
+        return $stmt->fetchAll();
+    }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Models\Questao;
+use App\Models\RespostaSimulado;
 use App\Models\Simulado;
 use App\Models\Tema;
 
@@ -91,5 +92,30 @@ class SimuladoController extends Controller
         unset($_SESSION['simulado_atual']);
 
         $this->redirect('simulado/resultado/' . $id);
+    }
+
+    // Nota, situação e correção comentada
+    public function resultado(int $id): void
+    {
+        $this->requireLogin();
+
+        $simulado = Simulado::findDoUsuario($id, $this->usuarioId());
+        if ($simulado === null) {
+            $this->naoEncontrado(); // RN012
+        }
+
+        $this->render('simulados/resultado', [
+            'title'     => 'Resultado do simulado',
+            'simulado'  => $simulado,
+            'aprovado'  => Simulado::aprovado((int) $simulado['acertos'], (int) $simulado['total_questoes']),
+            'respostas' => RespostaSimulado::doSimulado($id),
+        ]);
+    }
+
+    private function naoEncontrado(): never
+    {
+        http_response_code(404);
+        $this->render('errors/404', ['title' => 'Página não encontrada']);
+        exit;
     }
 }

@@ -46,4 +46,16 @@ class Simulado
     {
         return $total > 0 && $acertos * 10 >= $total * 7;
     }
+
+    // RN012: só encontra o simulado se ele for do usuário
+    public static function findDoUsuario(int $id, int $usuarioId): ?array
+    {
+        $stmt = Database::connect()->prepare(
+            'SELECT s.*, t.nome AS tema FROM simulados s LEFT JOIN temas t ON t.id = s.tema_id
+             WHERE s.id = ? AND s.usuario_id = ?'
+        );
+        $stmt->execute([$id, $usuarioId]);
+
+        return $stmt->fetch() ?: null;
+    }
 }
