@@ -49,6 +49,9 @@
                     </td>
                     <td class="text-end text-nowrap">
                         <a href="<?= url('usuario/edit/' . $u['id']) ?>" class="btn btn-sm btn-outline-success" title="Editar"><i class="bi bi-pencil"></i></a>
+                        <?php if ((int) $u['id'] !== usuario_logado()['id']): ?>
+                            <form method="post" action="<?= url('usuario/delete/' . $u['id']) ?>" class="d-inline" onsubmit="return confirm('Confirma a exclusão?')"><?= csrf_field() ?><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
+                        <?php endif; ?>
                     </td>
                 </tr>
             <?php endforeach; ?>

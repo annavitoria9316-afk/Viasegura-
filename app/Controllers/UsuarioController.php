@@ -113,4 +113,23 @@ class UsuarioController extends Controller
 
         return $usuario;
     }
+
+    // Exclui o usuário e, por CASCADE, os simulados dele (RF003, RN013)
+    public function delete(int $id): void
+    {
+        $this->requireInstrutor();
+        $this->checkCsrf();
+        $this->buscar($id);
+
+        if ($id === $this->usuarioId()) {
+            $this->flash('danger', 'Você não pode excluir a sua própria conta.');
+        } elseif (Usuario::ehAutorDeConteudo($id)) {
+            $this->flash('danger', 'Este usuário é autor de conteúdos e não pode ser excluído.');
+        } else {
+            Usuario::delete($id);
+            $this->flash('success', 'Usuário excluído com sucesso.');
+        }
+
+        $this->redirect('usuario/index');
+    }
 }
