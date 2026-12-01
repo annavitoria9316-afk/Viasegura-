@@ -28,52 +28,146 @@ Ensino Médio — IF Baiano, Campus Guanambi (2026).
 - Bootstrap 5.3 e Bootstrap Icons
 - Git
 
-## Requisitos para rodar
+## Como rodar o sistema (computador novo)
 
-- PHP 8.1 ou superior, com as extensões `pdo_mysql` e `mbstring`
-- MySQL 8
-- Internet, porque o Bootstrap vem por CDN
-- Apache com `mod_rewrite` (opcional)
+Siga os passos na ordem. Do 1 ao 5 são feitos **uma vez só**; no dia a dia, basta o passo 6.
 
-## Como instalar
+### 1. Instale as dependências
 
-Rode os comandos na pasta do projeto.
+| Dependência | Para que serve |
+|---|---|
+| PHP 8.1 ou superior | Executa o sistema |
+| Extensões `pdo_mysql` e `mbstring` do PHP | Acesso ao banco e textos com acento |
+| MySQL 8 (ou o MariaDB que vem no XAMPP) | Banco de dados |
+| Git | Baixar o projeto |
+| Internet | O Bootstrap, os ícones e os vídeos são carregados online |
 
-1. Crie o usuário `ctb` no MySQL, se ele ainda não existir (troque a senha):
+Não precisa de Composer, Node nem de instalar o Bootstrap.
 
-   ```
-   sudo mysql -e "CREATE USER 'ctb'@'localhost' IDENTIFIED BY 'SUA_SENHA'"
-   ```
+**Linux (Ubuntu/Debian):**
 
-2. Importe o banco e depois os dados de exemplo. **Atenção:** o primeiro script apaga e
-   recria as tabelas.
+```
+sudo apt update
+sudo apt install git mysql-server php-cli php-mysql php-mbstring
+sudo systemctl start mysql
+```
 
-   ```
-   mysql -u root -p < database/via_segura_db.sql
-   mysql -u ctb -p < database/seed_conteudos.sql
-   mysql -u ctb -p < database/seed_questoes.sql
-   ```
+**Windows:**
 
-3. Copie o arquivo de configuração e coloque nele a senha do usuário `ctb`. O `config.php`
-   não vai para o Git.
-
-   ```
-   cp app/Config/config.example.php app/Config/config.php
-   ```
-
-4. Inicie o servidor e acesse `http://localhost:8000`:
+1. Instale o [Git](https://git-scm.com/downloads) e o [XAMPP](https://www.apachefriends.org/pt_br/download.html) com PHP 8.1 ou superior.
+2. Abra o **XAMPP Control Panel** e clique em **Start** no **MySQL**.
+3. Abra o **Prompt de Comando** (no PowerShell o `<` dos comandos não funciona) e rode:
 
    ```
-   php -S localhost:8000 -t public
+   set PATH=C:\xampp\php;C:\xampp\mysql\bin;%PATH%
    ```
 
-Para usar o Apache, coloque a pasta do projeto em `htdocs` (ou `/var/www/html`), ative o
-`mod_rewrite` e o `AllowOverride All` e acesse `http://localhost/nome-da-pasta`.
+   Esse comando vale só para a janela aberta. Repita quando abrir outra.
 
-### Instrutor padrão
+Para conferir (a lista do `php -m` deve ter `mbstring` e `pdo_mysql`):
 
-- E-mail: `instrutor@viasegura.local`
-- Senha: `instrutor123` (troque em **Meu perfil** depois do primeiro acesso)
+```
+php -v
+php -m
+mysql --version
+```
+
+### 2. Baixe o projeto
+
+```
+git clone https://github.com/annavitoria9316-afk/Viasegura-.git
+cd Viasegura-
+```
+
+Os próximos comandos devem ser rodados dentro dessa pasta.
+
+### 3. Crie o usuário do banco
+
+O sistema entra no MySQL com o usuário `ctb`. Crie-o **antes** de importar o banco.
+
+Abra o MySQL como administrador:
+
+- **Linux:** `sudo mysql`
+- **Windows:** `mysql -u root` (se o root tiver senha, `mysql -u root -p`)
+
+Digite os comandos abaixo, trocando `SUA_SENHA` por uma senha sua, e anote essa senha:
+
+```sql
+CREATE USER 'ctb'@'localhost' IDENTIFIED BY 'SUA_SENHA';
+EXIT;
+```
+
+### 4. Importe o banco
+
+> **Atenção:** o primeiro arquivo apaga e recria as tabelas. Importe cada arquivo **uma vez só**,
+> porque repetir os dois últimos duplica os dados.
+
+| Ordem | Arquivo | O que faz |
+|---|---|---|
+| 1º | `via_segura_db.sql` | Cria o banco, as permissões do `ctb`, as tabelas, o instrutor e os 4 temas |
+| 2º | `seed_conteudos.sql` | Adiciona 12 conteúdos, com 4 videoaulas |
+| 3º | `seed_questoes.sql` | Adiciona 40 questões |
+
+**Linux:**
+
+```
+sudo mysql --default-character-set=utf8mb4 < database/via_segura_db.sql
+mysql -u ctb -p --default-character-set=utf8mb4 < database/seed_conteudos.sql
+mysql -u ctb -p --default-character-set=utf8mb4 < database/seed_questoes.sql
+```
+
+**Windows** (se o root não tiver senha, aperte Enter quando ela for pedida):
+
+```
+mysql -u root -p --default-character-set=utf8mb4 < database/via_segura_db.sql
+mysql -u ctb -p --default-character-set=utf8mb4 < database/seed_conteudos.sql
+mysql -u ctb -p --default-character-set=utf8mb4 < database/seed_questoes.sql
+```
+
+### 5. Configure a conexão
+
+Copie o arquivo de configuração:
+
+- **Linux:** `cp app/Config/config.example.php app/Config/config.php`
+- **Windows:** `copy app\Config\config.example.php app\Config\config.php`
+
+Abra o `app/Config/config.php` e troque `SUA_SENHA` pela senha do passo 3. Esse arquivo não vai
+para o Git.
+
+### 6. Inicie o sistema
+
+```
+php -S localhost:8000 -t public
+```
+
+Acesse **http://localhost:8000** e deixe o terminal aberto. Para parar, aperte `Ctrl+C`.
+
+### 7. Entre no sistema
+
+- **Instrutor:** `instrutor@viasegura.local`, senha `instrutor123` (troque em **Meu perfil**)
+- **Aluno:** clique em **Criar conta** na página inicial
+- **Outro instrutor:** entre como instrutor e vá em **Usuários > Novo usuário**
+
+## Problemas comuns
+
+| Mensagem | O que fazer |
+|---|---|
+| `You are not allowed to create a user with GRANT` ou `Can't find any matching row in the user table` | O usuário `ctb` não existe: faça o passo 3 e repita o passo 4 |
+| `Operation CREATE USER failed` | O `ctb` já existe. Para trocar a senha: `ALTER USER 'ctb'@'localhost' IDENTIFIED BY 'SUA_SENHA';` |
+| `Access denied for user 'ctb'` | A senha do `config.php` está diferente da senha do passo 3 |
+| `Unknown database 'via_segura_db'` | O banco não foi importado: faça o passo 4 |
+| `Connection refused` ou `Can't connect to MySQL server` | O MySQL está parado: `sudo systemctl start mysql` (Linux) ou **Start** no XAMPP |
+| `could not find driver` | Falta a extensão `pdo_mysql` (passo 1) |
+| `Call to undefined function mb_...` | Falta a extensão `mbstring` (passo 1) |
+| `Failed to open stream` com `config.php` | O arquivo não foi criado: faça o passo 5 |
+| `Address already in use` | A porta está ocupada: use `php -S localhost:8080 -t public` |
+| Página sem cores e sem formatação | Confira a internet |
+
+## Rodar com Apache (opcional)
+
+Coloque a pasta do projeto em `htdocs` (XAMPP) ou `/var/www/html` (Linux), ative o `mod_rewrite` e o
+`AllowOverride All` e acesse `http://localhost/nome-da-pasta`. No Linux, instale também o
+`libapache2-mod-php`. Não apague os arquivos `.htaccess`.
 
 ## Estrutura de pastas
 
