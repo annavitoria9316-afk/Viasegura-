@@ -105,7 +105,7 @@ EXIT;
 | Ordem | Arquivo | O que faz |
 |---|---|---|
 | 1º | `via_segura_db.sql` | Cria o banco, as permissões do `ctb`, as tabelas, o instrutor e os 4 temas |
-| 2º | `seed_conteudos.sql` | Adiciona 12 conteúdos, com 4 videoaulas |
+| 2º | `seed_conteudos.sql` | Adiciona 33 conteúdos: 16 videoaulas, 13 artigos e 4 dicas |
 | 3º | `seed_questoes.sql` | Adiciona 40 questões |
 | 4º | `formularios.sql` | Cria as tabelas dos formulários e um formulário de exemplo |
 | 5º | `admin_site.sql` | Cria as configurações do site e os avisos |
