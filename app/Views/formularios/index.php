@@ -1,5 +1,6 @@
 <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
     <h1 class="h3 mb-0">Formulários</h1>
+    <a href="<?= url('formulario/create') ?>" class="btn btn-success"><i class="bi bi-plus-lg"></i> Novo formulário</a>
 </div>
 
 <div class="table-responsive">
